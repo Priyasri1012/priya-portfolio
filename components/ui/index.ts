@@ -25,6 +25,7 @@ export {
   type ContainerProps,
   type ContainerSize,
 } from "./Container";
+export { Reveal, type RevealProps } from "./Reveal";
 export {
   Section,
   type SectionProps,

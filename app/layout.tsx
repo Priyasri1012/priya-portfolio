@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} scroll-smooth antialiased`}
+      className={`${inter.variable} antialiased`}
     >
       <body className="min-h-dvh bg-canvas font-sans text-navy antialiased">
         {children}

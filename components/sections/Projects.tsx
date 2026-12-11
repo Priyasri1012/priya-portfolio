@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Heading, Text } from "@/components/ui/Typography";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/cn";
 import {
   PROJECT_FILTERS,
@@ -37,15 +37,12 @@ export function Projects() {
       {/* Header + Filter Controls */}
       <Reveal>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl lg:max-w-lg">
-            <Text variant="eyebrow" className="mb-2.5">
-              {PROJECTS_INTRO.eyebrow}
-            </Text>
-            <Heading as="h2" size="h1" className="mb-3.5">
-              {PROJECTS_INTRO.heading}
-            </Heading>
-            <Text variant="lead">{PROJECTS_INTRO.supportingText}</Text>
-          </div>
+          <SectionHeader
+            eyebrow={PROJECTS_INTRO.eyebrow}
+            heading={PROJECTS_INTRO.heading}
+            description={PROJECTS_INTRO.supportingText}
+            className="lg:max-w-lg"
+          />
 
           <div
             role="group"
@@ -61,10 +58,10 @@ export function Projects() {
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(filter)}
                   className={cn(
-                    "inline-flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet sm:text-[0.8125rem]",
+                    "inline-flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet active:scale-[0.985] sm:text-[0.8125rem]",
                     isSelected
-                      ? "bg-navy text-canvas shadow-soft"
-                      : "border border-border-default bg-surface text-navy hover:border-violet/45 hover:bg-violet-soft/50 hover:text-violet",
+                      ? "bg-violet text-on-violet shadow-violet"
+                      : "border border-border-default bg-surface text-navy hover:border-violet/45 hover:bg-violet-soft/55 hover:text-violet-ink",
                   )}
                 >
                   {filter}

@@ -32,6 +32,7 @@ export {
   type SectionSpacing,
   type SectionSurface,
 } from "./Section";
+export { SectionHeader, type SectionHeaderProps } from "./SectionHeader";
 export {
   Heading,
   Text,

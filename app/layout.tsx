@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { ResumeProvider } from "@/components/resume/ResumeProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { COLOR_PALETTE, SITE_METADATA } from "@/lib/design-tokens";
 import "./globals.css";
 
@@ -8,6 +10,8 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('priya-portfolio-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +37,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: COLOR_PALETTE.background,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: COLOR_PALETTE.background },
+    { media: "(prefers-color-scheme: dark)", color: "#101522" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -42,10 +49,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-dvh bg-canvas font-sans text-navy antialiased">
-        {children}
+        <ThemeProvider>
+          <ResumeProvider>{children}</ResumeProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

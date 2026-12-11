@@ -28,32 +28,37 @@ const ACCENT_STYLES: Record<
     badgeVariant: "lavender" | "mint" | "coral";
     visualBg: string;
     iconTone: string;
+    dotTone: string;
     borderHover: string;
   }
 > = {
   violet: {
     badgeVariant: "lavender",
-    visualBg: "bg-violet-soft/65 border-violet/20",
-    iconTone: "text-violet",
-    borderHover: "hover:border-violet/40",
+    visualBg: "bg-violet-soft/60 border-violet/25",
+    iconTone: "text-violet-ink",
+    dotTone: "bg-violet",
+    borderHover: "hover:border-violet/45",
   },
   mint: {
     badgeVariant: "mint",
-    visualBg: "bg-mint-soft/75 border-mint-hover/60",
-    iconTone: "text-navy",
-    borderHover: "hover:border-mint-hover",
+    visualBg: "bg-mint-soft/70 border-mint/45",
+    iconTone: "text-mint-ink",
+    dotTone: "bg-mint",
+    borderHover: "hover:border-mint/70",
   },
   coral: {
     badgeVariant: "coral",
-    visualBg: "bg-coral-soft/75 border-coral/35",
-    iconTone: "text-navy",
+    visualBg: "bg-coral-soft/70 border-coral/35",
+    iconTone: "text-coral-ink",
+    dotTone: "bg-coral",
     borderHover: "hover:border-coral/55",
   },
   navy: {
     badgeVariant: "lavender",
     visualBg: "bg-surface-subtle border-border-default",
     iconTone: "text-navy",
-    borderHover: "hover:border-navy/35",
+    dotTone: "bg-navy",
+    borderHover: "hover:border-border-strong",
   },
 };
 
@@ -71,7 +76,7 @@ function ProjectAbstractVisual({
       <div
         aria-hidden="true"
         className={cn(
-          "relative flex h-full min-h-48 flex-col justify-between overflow-hidden rounded-2xl border p-4 sm:p-5",
+          "ds-bg-dots relative flex h-full min-h-52 flex-col justify-between overflow-hidden rounded-2xl border p-4 sm:p-5",
           styles.visualBg,
         )}
       >
@@ -80,22 +85,22 @@ function ProjectAbstractVisual({
             <Workflow className={cn("size-3.5", styles.iconTone)} />
             pom-suite.java
           </span>
-          <span className="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-violet shadow-xs">
+          <span className="rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-violet-ink shadow-xs">
             POM · CI/CD
           </span>
         </div>
 
         {/* Abstract Page Object Model node schematic */}
-        <div className="my-4 space-y-2">
-          <div className="flex items-center gap-2 rounded-xl border border-violet/25 bg-surface px-3 py-2 shadow-xs">
+        <div className="my-4 space-y-2.5">
+          <div className="flex items-center gap-2 rounded-xl border border-violet/30 bg-surface px-3 py-2 shadow-xs">
             <span className="size-2 rounded-full bg-violet" />
             <span className="font-mono text-xs text-navy">
               LoginSanityPage
             </span>
           </div>
-          <div className="ml-4 flex items-center gap-2 border-l border-violet/30 pl-3">
-            <div className="flex flex-1 items-center gap-2 rounded-xl border border-border-subtle bg-surface/90 px-3 py-2">
-              <span className="size-2 rounded-full bg-mint-hover" />
+          <div className="ml-4 flex items-center gap-2 border-l border-violet/35 pl-3">
+            <div className="flex flex-1 items-center gap-2 rounded-xl border border-border-subtle bg-surface/95 px-3 py-2">
+              <span className="size-2 rounded-full bg-mint" />
               <span className="font-mono text-xs text-navy">
                 FilterPanelWorkflow
               </span>
@@ -108,7 +113,7 @@ function ProjectAbstractVisual({
             <GitBranch className="size-3" />
             Jenkins · LambdaTest
           </span>
-          <span className="text-navy font-semibold">Reveal Dashboard</span>
+          <span className="font-semibold text-navy">Reveal Dashboard</span>
         </div>
       </div>
     );
@@ -134,22 +139,29 @@ function ProjectAbstractVisual({
     <div
       aria-hidden="true"
       className={cn(
-        "relative flex items-center justify-between overflow-hidden rounded-2xl border px-4 py-3",
+        "ds-bg-dots relative flex items-center justify-between overflow-hidden rounded-2xl border px-4 py-3.5",
         styles.visualBg,
       )}
     >
-      <div className="flex items-center gap-2.5">
-        <div className="flex size-8 items-center justify-center rounded-xl bg-surface shadow-xs">
+      <div className="flex items-center gap-3">
+        <div className="flex size-9 items-center justify-center rounded-xl border border-border-subtle bg-surface shadow-xs">
           <VisualIcon className={cn("size-4", styles.iconTone)} />
         </div>
-        <span className="font-mono text-xs font-medium text-navy">
-          {labels[kind]}
-        </span>
+        <div className="flex flex-col gap-1">
+          <span className="font-mono text-xs font-semibold text-navy">
+            {labels[kind]}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <span className={cn("h-1.5 w-6 rounded-full", styles.dotTone)} />
+            <span className="h-1.5 w-3 rounded-full bg-border-strong" />
+            <span className="h-1.5 w-2 rounded-full bg-border-default" />
+          </div>
+        </div>
       </div>
       <div className="flex items-center gap-1">
-        <span className="size-2 rounded-full bg-coral/80" />
-        <span className="size-2 rounded-full bg-mint-hover" />
-        <span className="size-2 rounded-full bg-violet/80" />
+        <span className="size-2 rounded-full bg-coral/85" />
+        <span className="size-2 rounded-full bg-mint" />
+        <span className="size-2 rounded-full bg-violet/85" />
       </div>
     </div>
   );
@@ -223,7 +235,7 @@ export function ProjectCard({
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex rounded-full border border-border-default bg-canvas px-2.5 py-0.5 text-xs font-medium text-navy transition-colors duration-150 group-hover:border-violet/25"
+                  className="inline-flex rounded-full border border-border-default bg-canvas px-2.5 py-0.5 text-xs font-medium text-navy transition-colors duration-150 group-hover:border-violet/30"
                 >
                   {tech}
                 </span>

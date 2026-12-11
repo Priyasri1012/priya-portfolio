@@ -1,6 +1,7 @@
 import { Award, Braces, Code2, ShieldCheck, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Heading, Text } from "@/components/ui/Typography";
 import { cn } from "@/lib/cn";
 import { ABOUT_CONTENT, type ApproachPillar } from "@/lib/portfolio-data";
@@ -20,15 +21,15 @@ const PILLAR_STYLES: Record<
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet",
+    iconBox: "bg-violet-soft text-violet-ink",
     topRule: "group-hover:border-t-violet",
   },
   mint: {
-    iconBox: "bg-mint-soft text-navy",
-    topRule: "group-hover:border-t-mint-hover",
+    iconBox: "bg-mint-soft text-mint-ink",
+    topRule: "group-hover:border-t-mint",
   },
   coral: {
-    iconBox: "bg-coral-soft text-navy",
+    iconBox: "bg-coral-soft text-coral-ink",
     topRule: "group-hover:border-t-coral",
   },
   navy: {
@@ -51,15 +52,11 @@ export function About() {
     >
       {/* Section Header */}
       <Reveal>
-        <div className="max-w-2xl">
-          <Text variant="eyebrow" className="mb-2.5">
-            {ABOUT_CONTENT.eyebrow}
-          </Text>
-          <Heading as="h2" size="h1" className="mb-3.5">
-            {ABOUT_CONTENT.heading}
-          </Heading>
-          <Text variant="lead">{ABOUT_CONTENT.supportingText}</Text>
-        </div>
+        <SectionHeader
+          eyebrow={ABOUT_CONTENT.eyebrow}
+          heading={ABOUT_CONTENT.heading}
+          description={ABOUT_CONTENT.supportingText}
+        />
       </Reveal>
 
       {/* Main Complementary Layout: Summary (Left) + Experience Highlight (Right) */}
@@ -72,7 +69,7 @@ export function About() {
                 key={paragraph.slice(0, 24)}
                 className={cn(
                   index === 0 &&
-                    "border-l-2 border-violet/45 pl-4 font-medium text-navy sm:pl-5",
+                    "border-l-2 border-violet/50 pl-4 font-medium text-navy sm:pl-5",
                 )}
               >
                 {paragraph}
@@ -83,7 +80,7 @@ export function About() {
 
         {/* Right Area — Distinctive Experience Highlight */}
         <Reveal delayMs={130} className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-panel border border-border-default bg-surface p-6 shadow-card sm:p-8">
+          <div className="relative overflow-hidden rounded-panel border border-border-default border-t-2 border-t-violet/60 bg-surface p-6 shadow-card sm:p-8">
             {/* Subtle decorative geometric shapes */}
             <div
               aria-hidden="true"
@@ -127,7 +124,7 @@ export function About() {
                   (credential) => (
                     <div
                       key={credential}
-                      className="flex items-start gap-2.5 rounded-xl bg-canvas px-3 py-2.5 text-xs font-medium text-navy sm:text-[0.8125rem]"
+                      className="flex items-start gap-2.5 rounded-xl border border-border-subtle/80 bg-canvas/85 px-3 py-2.5 text-xs font-medium text-navy sm:text-[0.8125rem]"
                     >
                       <Award
                         className="mt-0.5 size-4 shrink-0 text-violet"
@@ -143,7 +140,7 @@ export function About() {
         </Reveal>
       </div>
 
-      {/* Professional Approach Highlights (distinct hairline-ruled architectural grid) */}
+      {/* Professional Approach Highlights */}
       <Reveal delayMs={160}>
         <div className="mt-14 pt-2 sm:mt-16">
           <div className="mb-7 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">

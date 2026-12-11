@@ -29,24 +29,29 @@ const CATEGORY_ACCENT_STYLES: Record<
   SkillCategoryGroup["accent"],
   {
     iconBox: string;
+    topBorder: string;
     cardHover: string;
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet",
-    cardHover: "hover:border-violet/35",
+    iconBox: "bg-violet-soft text-violet-ink",
+    topBorder: "border-t-violet/55",
+    cardHover: "hover:border-violet/45",
   },
   mint: {
-    iconBox: "bg-mint-soft text-navy",
-    cardHover: "hover:border-mint-hover",
+    iconBox: "bg-mint-soft text-mint-ink",
+    topBorder: "border-t-mint/70",
+    cardHover: "hover:border-mint/75",
   },
   coral: {
-    iconBox: "bg-coral-soft text-navy",
-    cardHover: "hover:border-coral/45",
+    iconBox: "bg-coral-soft text-coral-ink",
+    topBorder: "border-t-coral/65",
+    cardHover: "hover:border-coral/55",
   },
   navy: {
     iconBox: "bg-surface-subtle text-navy",
-    cardHover: "hover:border-navy/30",
+    topBorder: "border-t-border-strong",
+    cardHover: "hover:border-border-strong",
   },
 };
 
@@ -61,7 +66,8 @@ export function SkillCategory({ category, index }: SkillCategoryProps) {
     <Reveal delayMs={Math.min(index * 60, 240)}>
       <article
         className={cn(
-          "group flex h-full flex-col rounded-panel border border-border-subtle bg-surface p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card sm:p-6",
+          "group flex h-full flex-col rounded-panel border border-border-subtle border-t-2 bg-surface p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card sm:p-6",
+          styles.topBorder,
           styles.cardHover,
         )}
       >

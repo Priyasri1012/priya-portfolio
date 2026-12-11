@@ -71,7 +71,7 @@ export function Footer() {
                 <a
                   key={item.id}
                   href={item.href}
-                  className="rounded-md py-1 text-sm font-medium text-slate-muted transition-colors duration-150 hover:text-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                  className="rounded-md py-1 text-sm font-medium text-slate-muted transition-colors duration-150 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
                 >
                   {item.label}
                 </a>
@@ -83,7 +83,7 @@ export function Footer() {
               <a
                 href={CONTACT_DETAILS.emailHref}
                 aria-label={`Email ${FOOTER_CONTENT.name}`}
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-default bg-surface text-navy transition-all duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-default bg-surface text-navy transition-all duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
               >
                 <Mail className="size-4" aria-hidden="true" />
               </a>
@@ -93,7 +93,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${FOOTER_CONTENT.name} on LinkedIn`}
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-default bg-surface text-navy transition-all duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-default bg-surface text-navy transition-all duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
               >
                 <LinkedinIcon className="size-4" aria-hidden="true" />
               </a>
@@ -102,7 +102,7 @@ export function Footer() {
                 type="button"
                 onClick={handleBackToTop}
                 aria-label="Back to top"
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-surface px-4 text-xs font-semibold text-navy shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-surface px-4 text-xs font-semibold text-navy shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
               >
                 <span>Back to top</span>
                 <ArrowUp className="size-3.5" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function Footer() {
             <p>
               © {currentYear} {FOOTER_CONTENT.name}. All rights reserved.
             </p>
-            <p className="font-medium text-navy/70">
+            <p className="font-medium text-navy/75">
               {FOOTER_CONTENT.role} · Quality Engineering Portfolio
             </p>
           </div>

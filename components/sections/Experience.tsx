@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 import { ExperienceItem } from "@/components/experience/ExperienceItem";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Heading, Text } from "@/components/ui/Typography";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/cn";
 import {
   CAREER_ACHIEVEMENT_HIGHLIGHTS,
@@ -21,17 +21,17 @@ const ACHIEVEMENT_ACCENT_CLASSES: Record<
 > = {
   violet: {
     border: "border-t-violet",
-    value: "text-violet",
+    value: "text-violet-ink",
     dot: "bg-violet",
   },
   mint: {
-    border: "border-t-mint-hover",
-    value: "text-navy",
-    dot: "bg-mint-hover",
+    border: "border-t-mint",
+    value: "text-mint-ink",
+    dot: "bg-mint",
   },
   coral: {
     border: "border-t-coral",
-    value: "text-navy",
+    value: "text-coral-ink",
     dot: "bg-coral",
   },
 };
@@ -50,20 +50,16 @@ export function Experience() {
     >
       {/* Section Header */}
       <Reveal>
-        <div className="max-w-2xl">
-          <Text variant="eyebrow" className="mb-2.5">
-            {EXPERIENCE_INTRO.eyebrow}
-          </Text>
-          <Heading as="h2" size="h1" className="mb-3.5">
-            {EXPERIENCE_INTRO.heading}
-          </Heading>
-          <Text variant="lead">{EXPERIENCE_INTRO.supportingText}</Text>
-        </div>
+        <SectionHeader
+          eyebrow={EXPERIENCE_INTRO.eyebrow}
+          heading={EXPERIENCE_INTRO.heading}
+          description={EXPERIENCE_INTRO.supportingText}
+        />
       </Reveal>
 
       {/* Verified Cross-Role Key Achievements Strip */}
       <Reveal delayMs={70}>
-        <div className="mt-10 rounded-panel border border-border-default bg-surface-subtle/65 p-5 sm:p-7">
+        <div className="mt-10 rounded-panel border border-border-default bg-surface-subtle/70 p-5 sm:p-7">
           <div className="mb-5 flex items-center gap-2">
             <Sparkles
               className="size-4 shrink-0 text-violet"

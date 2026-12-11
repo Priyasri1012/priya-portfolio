@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Award, ShieldCheck, Terminal } from "lucide-react";
+import { HeroResumeActions } from "@/components/resume/HeroResumeActions";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { HERO_PROFILE } from "@/lib/portfolio-data";
@@ -7,8 +8,8 @@ import { HeroVisual } from "./HeroVisual";
 const HIGHLIGHT_ICONS = [ShieldCheck, Terminal, Award] as const;
 
 /**
- * Home / Hero section introducing Priya Srinivasan, her verified QA Engineer & SDET
- * experience, primary CTAs, and interactive quality-engineering visual composition.
+ * Home / Hero section introducing Priya Srinivasan, her professional identity,
+ * primary CTAs, resume preview/download actions, and interactive workflow composition.
  */
 export function Hero() {
   return (
@@ -18,10 +19,14 @@ export function Hero() {
       surface="canvas"
       className="relative overflow-hidden py-12 sm:py-16 lg:py-22"
     >
-      {/* Subtle ambient background accents (strictly clipped by overflow-hidden) */}
+      {/* Subtle architectural dot-grid & ambient radial accents (strictly clipped) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-0 size-[26rem] rounded-full bg-violet-soft/60 blur-3xl"
+        className="ds-bg-dots pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_75%_65%_at_75%_28%,black,transparent_78%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 size-[26rem] rounded-full bg-violet-soft/65 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -31,12 +36,12 @@ export function Hero() {
       <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-16">
         {/* Left Column — Content */}
         <div className="min-w-0">
-          <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-violet/20 bg-violet-soft/70 px-3.5 py-1.5">
+          <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-violet/25 bg-violet-soft/75 px-3.5 py-1.5 shadow-xs">
             <span
               className="animate-status-pulse size-2 rounded-full bg-violet"
               aria-hidden="true"
             />
-            <span className="text-[0.6875rem] font-semibold tracking-[0.12em] text-violet-hover uppercase sm:text-xs">
+            <span className="text-[0.6875rem] font-semibold tracking-[0.12em] text-violet-ink uppercase sm:text-xs">
               {HERO_PROFILE.eyebrow}
             </span>
           </div>
@@ -65,7 +70,7 @@ export function Hero() {
             {HERO_PROFILE.introduction}
           </p>
 
-          {/* CTA Actions */}
+          {/* Primary CTA Actions */}
           <div className="animate-fade-up-delay-3 mt-8 flex flex-col items-stretch gap-3 xs:flex-row xs:flex-wrap xs:items-center">
             <ButtonLink
               href={HERO_PROFILE.primaryCta.href}
@@ -88,8 +93,11 @@ export function Hero() {
             </ButtonLink>
           </div>
 
+          {/* Resume Preview & Download Actions */}
+          <HeroResumeActions />
+
           {/* Resume-backed supporting expertise strip */}
-          <div className="animate-fade-up-delay-3 mt-9 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-border-subtle pt-6">
+          <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-border-subtle pt-6">
             {HERO_PROFILE.highlights.map((label, index) => {
               const Icon = HIGHLIGHT_ICONS[index] ?? ShieldCheck;
               return (

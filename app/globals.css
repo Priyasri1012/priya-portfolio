@@ -17,24 +17,37 @@
   --color-surface-muted: var(--color-bg-muted);
 
   --color-navy: var(--color-text-primary);
+  --color-navy-hover: var(--color-text-primary-hover);
   --color-slate-muted: var(--color-text-secondary);
   --color-text-subtle: var(--color-text-muted);
 
   --color-violet: var(--color-accent-primary);
   --color-violet-hover: var(--color-accent-primary-hover);
   --color-violet-soft: var(--color-accent-primary-soft);
+  --color-on-violet: var(--color-on-accent-primary);
+  --color-violet-ink: var(--color-violet-ink);
 
   --color-coral: var(--color-accent-secondary);
   --color-coral-hover: var(--color-accent-secondary-hover);
   --color-coral-soft: var(--color-accent-secondary-soft);
+  --color-coral-ink: var(--color-coral-ink);
+  --color-on-coral: var(--color-on-coral);
 
   --color-mint: var(--color-accent-mint);
   --color-mint-hover: var(--color-accent-mint-hover);
   --color-mint-soft: var(--color-accent-mint-soft);
+  --color-mint-ink: var(--color-mint-ink);
+  --color-on-mint: var(--color-on-mint);
+
+  --color-code-bg: var(--color-code-bg);
+  --color-code-text: var(--color-code-text);
+  --color-code-muted: var(--color-code-muted);
+  --color-code-pill: var(--color-code-pill);
 
   --color-border-subtle: var(--color-border-subtle);
   --color-border-default: var(--color-border-default);
   --color-border-strong: var(--color-border-strong);
+  --color-backdrop: var(--color-backdrop);
 
   /* Shadows & Radii */
   --shadow-soft: var(--shadow-sm);
@@ -79,6 +92,17 @@
   }
 }
 
+@keyframes modal-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -87,6 +111,16 @@
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Applied momentarily only when user switches theme to avoid FOUC on initial load */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -155,5 +189,26 @@
 
   .animate-status-pulse {
     animation: gentle-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-modal-in {
+    animation: modal-scale-in 220ms var(--ease-standard) both;
+  }
+
+  /* Theme-aware icon visibility without SSR/client hydration mismatch */
+  .theme-icon-sun {
+    display: none;
+  }
+
+  .theme-icon-moon {
+    display: inline-flex;
+  }
+
+  :root[data-theme="dark"] .theme-icon-sun {
+    display: inline-flex;
+  }
+
+  :root[data-theme="dark"] .theme-icon-moon {
+    display: none;
   }
 }

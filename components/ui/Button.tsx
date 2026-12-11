@@ -26,20 +26,20 @@ interface ButtonContentProps {
 }
 
 const BUTTON_BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-all duration-200 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-all duration-200 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50";
 
 const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-violet text-white shadow-violet hover:bg-violet-hover active:translate-y-px",
+    "bg-violet text-on-violet shadow-violet hover:-translate-y-px hover:bg-violet-hover",
   secondary:
-    "bg-navy text-canvas shadow-soft hover:bg-[#233252] active:translate-y-px",
+    "bg-navy text-canvas shadow-soft hover:-translate-y-px hover:bg-navy-hover",
   coral:
-    "bg-coral text-navy shadow-soft hover:bg-coral-hover active:translate-y-px",
-  mint: "bg-mint text-navy shadow-soft hover:bg-mint-hover active:translate-y-px",
+    "bg-coral text-on-coral shadow-soft hover:-translate-y-px hover:bg-coral-hover",
+  mint: "bg-mint text-on-mint shadow-soft hover:-translate-y-px hover:bg-mint-hover",
   outline:
-    "border border-border-default bg-surface text-navy hover:border-violet/45 hover:bg-violet-soft/50",
+    "border border-border-default bg-surface text-navy shadow-xs hover:-translate-y-px hover:border-violet/50 hover:bg-violet-soft/60",
   ghost:
-    "bg-transparent text-navy hover:bg-surface-subtle hover:text-violet",
+    "bg-transparent text-navy hover:bg-surface-subtle hover:text-violet-ink",
 };
 
 const BUTTON_SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -112,10 +112,11 @@ export interface ButtonLinkProps
     ButtonStyleOptions,
     ButtonContentProps {
   external?: boolean;
+  download?: string | boolean;
 }
 
 /**
- * Navigation link styled identically to `Button`, backed by Next.js `Link`.
+ * Navigation or download link styled identically to `Button`.
  */
 export function ButtonLink({
   href,
@@ -123,6 +124,7 @@ export function ButtonLink({
   size = "md",
   fullWidth = false,
   external = false,
+  download,
   leftIcon,
   rightIcon,
   className,
@@ -131,12 +133,13 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const classes = getButtonClasses({ variant, size, fullWidth, className });
 
-  if (external && typeof href === "string") {
+  if ((external || download !== undefined) && typeof href === "string") {
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        download={download}
         className={classes}
         {...props}
       >

@@ -13,7 +13,7 @@ export interface EducationCardProps {
 export function EducationCard({ education }: EducationCardProps) {
   return (
     <Reveal delayMs={60} className="h-full">
-      <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-panel border border-border-default bg-surface p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-violet/35 sm:p-8">
+      <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-panel border border-border-default border-t-2 border-t-violet/60 bg-surface p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-violet/45 sm:p-8">
         {/* Subtle decorative background accent */}
         <div
           aria-hidden="true"
@@ -22,7 +22,7 @@ export function EducationCard({ education }: EducationCardProps) {
 
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-violet-soft text-violet">
+            <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-violet-soft text-violet-ink">
               <GraduationCap className="size-6" aria-hidden="true" />
             </div>
 
@@ -31,7 +31,7 @@ export function EducationCard({ education }: EducationCardProps) {
             </Badge>
           </div>
 
-          <p className="mt-6 text-xs font-semibold tracking-[0.08em] text-violet uppercase">
+          <p className="mt-6 text-xs font-semibold tracking-[0.08em] text-violet-ink uppercase">
             Academic Degree
           </p>
 

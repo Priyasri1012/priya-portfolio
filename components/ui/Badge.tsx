@@ -5,7 +5,7 @@ export type BadgeVariant = "neutral" | "lavender" | "coral" | "mint" | "navy";
 export type BadgeSize = "sm" | "md";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Palette tone with accessible contrast pairing. */
+  /** Palette tone with accessible contrast pairing in Light and Dark themes. */
   variant?: BadgeVariant;
   size?: BadgeSize;
   icon?: ReactNode;
@@ -14,9 +14,9 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const BADGE_VARIANT_CLASSES: Record<BadgeVariant, string> = {
   neutral: "bg-surface-subtle text-navy border border-border-default",
-  lavender: "bg-violet-soft text-violet-hover border border-violet/20",
-  coral: "bg-coral-soft text-navy border border-coral/35",
-  mint: "bg-mint text-navy border border-mint-hover/60",
+  lavender: "bg-violet-soft text-violet-ink border border-violet/25",
+  coral: "bg-coral-soft text-coral-ink border border-coral/35",
+  mint: "bg-mint-soft text-mint-ink border border-mint/45",
   navy: "bg-navy text-canvas border border-navy",
 };
 

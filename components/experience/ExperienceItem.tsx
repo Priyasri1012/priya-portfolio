@@ -21,7 +21,7 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
         {!isLast ? (
           <span
             aria-hidden="true"
-            className="absolute top-7 -bottom-8 left-[0.6875rem] w-px bg-gradient-to-b from-violet/45 via-border-default to-border-subtle sm:left-[0.9375rem]"
+            className="absolute top-7 -bottom-8 left-[0.6875rem] w-px bg-gradient-to-b from-violet/50 via-border-default to-border-subtle sm:left-[0.9375rem]"
           />
         ) : null}
 
@@ -31,8 +31,8 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
           className={cn(
             "absolute top-1.5 left-0 flex size-6 items-center justify-center rounded-full border-2 transition-all duration-200 sm:size-8",
             entry.isCurrent
-              ? "border-violet bg-violet-soft shadow-xs"
-              : "border-border-strong bg-canvas group-hover:border-violet group-hover:bg-violet-soft/70",
+              ? "border-violet bg-violet-soft shadow-xs ring-4 ring-violet-soft/60"
+              : "border-border-strong bg-canvas group-hover:border-violet group-hover:bg-violet-soft/75",
           )}
         >
           <span
@@ -40,7 +40,7 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
               "size-2 rounded-full transition-transform duration-200 group-hover:scale-125 sm:size-2.5",
               entry.isCurrent
                 ? "animate-status-pulse bg-violet"
-                : "bg-slate-muted/70 group-hover:bg-violet",
+                : "bg-slate-muted/75 group-hover:bg-violet",
             )}
           />
         </span>
@@ -50,8 +50,8 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
           className={cn(
             "rounded-panel border p-5 transition-all duration-200 sm:p-7",
             entry.isCurrent
-              ? "border-violet/30 bg-surface shadow-card hover:border-violet/45"
-              : "border-border-subtle bg-surface/90 shadow-soft hover:border-violet/30 hover:bg-surface hover:shadow-card",
+              ? "border-violet/35 bg-surface shadow-card hover:border-violet/50"
+              : "border-border-subtle bg-surface/95 shadow-soft hover:border-violet/35 hover:bg-surface hover:shadow-card",
           )}
         >
           {/* Role + Company Header */}
@@ -72,7 +72,7 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
                   </Badge>
                 ) : null}
               </div>
-              <p className="mt-1 text-base font-semibold text-violet">
+              <p className="mt-1 text-base font-semibold text-violet-ink">
                 {entry.company}
               </p>
             </div>
@@ -107,7 +107,7 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
                 className="flex items-start gap-2.5 text-sm leading-[1.68] text-navy/88 sm:text-[0.9375rem]"
               >
                 <CheckCircle2
-                  className="mt-1 size-4 shrink-0 text-violet/80"
+                  className="mt-1 size-4 shrink-0 text-violet"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -117,8 +117,8 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
 
           {/* Role-Specific Measurable Outcome (only where documented in resume) */}
           {entry.measurableOutcome ? (
-            <div className="mt-5 flex items-center gap-4 rounded-2xl border border-mint-hover/70 bg-mint-soft/65 px-4 py-3">
-              <span className="shrink-0 text-2xl font-bold tracking-[-0.03em] text-navy sm:text-3xl">
+            <div className="mt-5 flex items-center gap-4 rounded-2xl border border-mint/45 bg-mint-soft/70 px-4 py-3">
+              <span className="shrink-0 text-2xl font-bold tracking-[-0.03em] text-mint-ink sm:text-3xl">
                 {entry.measurableOutcome.metric}
               </span>
               <p className="text-xs leading-relaxed font-medium text-navy/90 sm:text-sm">
@@ -135,7 +135,7 @@ export function ExperienceItem({ entry, index, isLast }: ExperienceItemProps) {
             {entry.techStack.map((tool) => (
               <span
                 key={tool}
-                className="inline-flex rounded-full border border-border-default bg-canvas px-2.5 py-0.5 text-xs font-medium text-navy transition-colors duration-150 hover:border-violet/35 hover:bg-violet-soft/45"
+                className="inline-flex rounded-full border border-border-default bg-canvas px-2.5 py-0.5 text-xs font-medium text-navy transition-colors duration-150 hover:border-violet/40 hover:bg-violet-soft/50"
               >
                 {tool}
               </span>

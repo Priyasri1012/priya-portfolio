@@ -2,7 +2,7 @@ import { CertificationCard } from "@/components/education/CertificationCard";
 import { EducationCard } from "@/components/education/EducationCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Heading, Text } from "@/components/ui/Typography";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
   CERTIFICATIONS,
   EDUCATION_INTRO,
@@ -23,15 +23,11 @@ export function Education() {
     >
       {/* Section Header */}
       <Reveal>
-        <div className="max-w-2xl">
-          <Text variant="eyebrow" className="mb-2.5">
-            {EDUCATION_INTRO.eyebrow}
-          </Text>
-          <Heading as="h2" size="h1" className="mb-3.5">
-            {EDUCATION_INTRO.heading}
-          </Heading>
-          <Text variant="lead">{EDUCATION_INTRO.supportingText}</Text>
-        </div>
+        <SectionHeader
+          eyebrow={EDUCATION_INTRO.eyebrow}
+          heading={EDUCATION_INTRO.heading}
+          description={EDUCATION_INTRO.supportingText}
+        />
       </Reveal>
 
       {/* Connected Two-Area Layout: Academic Degree (Left) + Certifications (Right) */}

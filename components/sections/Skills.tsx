@@ -2,7 +2,7 @@ import { Users } from "lucide-react";
 import { SkillCategory } from "@/components/skills/SkillCategory";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Heading, Text } from "@/components/ui/Typography";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
   SKILL_CATEGORIES,
   SKILLS_INTRO,
@@ -23,15 +23,11 @@ export function Skills() {
     >
       {/* Section Header */}
       <Reveal>
-        <div className="max-w-2xl">
-          <Text variant="eyebrow" className="mb-2.5">
-            {SKILLS_INTRO.eyebrow}
-          </Text>
-          <Heading as="h2" size="h1" className="mb-3.5">
-            {SKILLS_INTRO.heading}
-          </Heading>
-          <Text variant="lead">{SKILLS_INTRO.supportingText}</Text>
-        </div>
+        <SectionHeader
+          eyebrow={SKILLS_INTRO.eyebrow}
+          heading={SKILLS_INTRO.heading}
+          description={SKILLS_INTRO.supportingText}
+        />
       </Reveal>
 
       {/* Multi-Column Skill Categories */}
@@ -47,7 +43,7 @@ export function Skills() {
 
       {/* Professional Soft Skills Strip */}
       <Reveal delayMs={120}>
-        <div className="mt-8 rounded-panel border border-border-default bg-surface-subtle/60 px-5 py-4 sm:px-6 sm:py-5">
+        <div className="mt-8 rounded-panel border border-border-default bg-surface-subtle/65 px-5 py-4 sm:px-6 sm:py-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
               <Users
@@ -63,7 +59,7 @@ export function Skills() {
               {SOFT_SKILLS.map((trait) => (
                 <span
                   key={trait}
-                  className="inline-flex rounded-full border border-border-default bg-surface px-3 py-1 text-xs font-medium text-navy"
+                  className="inline-flex rounded-full border border-border-default bg-surface px-3 py-1 text-xs font-medium text-navy transition-colors duration-150 hover:border-violet/40"
                 >
                   {trait}
                 </span>

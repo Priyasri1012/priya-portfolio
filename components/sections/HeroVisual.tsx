@@ -31,34 +31,34 @@ const STAGE_ACCENT_STYLES: Record<
   }
 > = {
   violet: {
-    iconBg: "bg-violet-soft text-violet",
-    activeBorder: "border-violet/40",
-    activeBg: "bg-violet-soft/45",
-    stepBadge: "bg-violet text-white",
+    iconBg: "bg-violet-soft text-violet-ink",
+    activeBorder: "border-violet/45",
+    activeBg: "bg-violet-soft/55",
+    stepBadge: "bg-violet text-on-violet",
   },
   coral: {
-    iconBg: "bg-coral-soft text-navy",
+    iconBg: "bg-coral-soft text-coral-ink",
     activeBorder: "border-coral/55",
-    activeBg: "bg-coral-soft/50",
-    stepBadge: "bg-coral text-navy",
+    activeBg: "bg-coral-soft/55",
+    stepBadge: "bg-coral text-on-coral",
   },
   mint: {
-    iconBg: "bg-mint-soft text-navy",
-    activeBorder: "border-mint-hover",
+    iconBg: "bg-mint-soft text-mint-ink",
+    activeBorder: "border-mint/60",
     activeBg: "bg-mint-soft/65",
-    stepBadge: "bg-mint text-navy",
+    stepBadge: "bg-mint text-on-mint",
   },
   navy: {
-    iconBg: "bg-navy/8 text-navy",
-    activeBorder: "border-navy/30",
-    activeBg: "bg-surface-subtle/90",
+    iconBg: "bg-surface-muted text-navy",
+    activeBorder: "border-border-strong",
+    activeBg: "bg-surface-subtle",
     stepBadge: "bg-navy text-canvas",
   },
 };
 
 /**
  * Interactive software quality engineering visual composition for the Hero section.
- * Communicates STLC workflow precision using authentic resume disciplines without fabricated metrics.
+ * Theme-calibrated for both Light and Dark modes without fabricated metrics.
  */
 export function HeroVisual() {
   const [activeId, setActiveId] = useState<WorkflowStage["id"]>(
@@ -74,7 +74,7 @@ export function HeroVisual() {
       {/* Soft geometric backdrop card */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-4 top-6 bottom-2 -rotate-2 rounded-panel border border-mint-hover/50 bg-mint-soft/75 sm:inset-x-6"
+        className="absolute inset-x-4 top-6 bottom-2 -rotate-2 rounded-panel border border-mint/45 bg-mint-soft/75 sm:inset-x-6"
       />
 
       {/* Subtle floating decorative accent chip — top right */}
@@ -93,7 +93,7 @@ export function HeroVisual() {
           <div className="flex min-w-0 items-center gap-2.5">
             <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
               <span className="size-2.5 rounded-full bg-coral" />
-              <span className="size-2.5 rounded-full bg-mint-hover" />
+              <span className="size-2.5 rounded-full bg-mint" />
               <span className="size-2.5 rounded-full bg-violet" />
             </div>
             <span className="truncate font-mono text-xs text-slate-muted">
@@ -140,7 +140,7 @@ export function HeroVisual() {
                   "group relative flex w-full cursor-pointer items-start gap-3.5 rounded-2xl border p-3 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet sm:p-3.5",
                   isActive
                     ? cn(styles.activeBorder, styles.activeBg, "shadow-xs")
-                    : "border-border-subtle/80 bg-canvas/70 hover:border-border-strong hover:bg-surface-subtle/65",
+                    : "border-border-subtle/90 bg-canvas/75 hover:border-border-strong hover:bg-surface-subtle/75",
                 )}
               >
                 <div
@@ -204,21 +204,21 @@ export function HeroVisual() {
           })}
         </div>
 
-        {/* Code-Inspired Verification Motif */}
-        <div className="mt-4 rounded-xl bg-navy px-4 py-3 font-mono text-xs text-canvas">
+        {/* Code-Inspired Verification Motif (dedicated dark-legible code surface) */}
+        <div className="mt-4 rounded-xl border border-border-subtle/50 bg-code-bg px-4 py-3 font-mono text-xs text-code-text">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-canvas/95">
+            <span className="truncate text-code-text">
               <span className="text-mint">await</span>{" "}
               <span>qualityGate</span>.
               <span className="text-coral">verify</span>(release)
             </span>
-            <span className="shrink-0 rounded-full bg-white/12 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-mint uppercase">
+            <span className="shrink-0 rounded-full bg-code-pill px-2 py-0.5 text-[10px] font-semibold tracking-wider text-mint uppercase">
               Ready
             </span>
           </div>
           <p
             data-testid="hero-terminal-comment"
-            className="mt-1 truncate text-[11px] text-canvas/65"
+            className="mt-1 truncate text-[11px] text-code-muted"
           >
             {`// ${activeStage.step} · ${activeStage.tags.join(" · ")}`}
           </p>
@@ -228,7 +228,7 @@ export function HeroVisual() {
       {/* Subtle floating decorative accent chip — bottom left */}
       <div
         aria-hidden="true"
-        className="animate-float-delayed absolute bottom-0 left-2 z-20 hidden items-center gap-2 rounded-full border border-violet/25 bg-violet-soft px-3.5 py-1.5 text-xs font-medium text-navy shadow-soft sm:inline-flex"
+        className="animate-float-delayed absolute bottom-0 left-2 z-20 hidden items-center gap-2 rounded-full border border-violet/30 bg-violet-soft px-3.5 py-1.5 text-xs font-medium text-navy shadow-soft sm:inline-flex"
       >
         <GitBranch className="size-3.5 text-violet" />
         <span>Agile · SDLC · STLC</span>

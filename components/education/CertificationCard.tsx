@@ -19,16 +19,16 @@ const CERT_STYLES: Record<
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet",
+    iconBox: "bg-violet-soft text-violet-ink",
     hoverBorder: "hover:border-violet/45",
     badgeVariant: "lavender",
     accentBar: "bg-violet",
   },
   mint: {
-    iconBox: "bg-mint-soft text-navy",
-    hoverBorder: "hover:border-mint-hover",
+    iconBox: "bg-mint-soft text-mint-ink",
+    hoverBorder: "hover:border-mint/70",
     badgeVariant: "mint",
-    accentBar: "bg-mint-hover",
+    accentBar: "bg-mint",
   },
 };
 

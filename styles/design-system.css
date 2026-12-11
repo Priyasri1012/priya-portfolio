@@ -65,10 +65,10 @@
   .ds-eyebrow {
     font-size: var(--font-size-xs);
     line-height: 1.3;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--color-accent-primary);
+    color: var(--color-violet-ink);
   }
 
   .ds-surface-card {
@@ -76,6 +76,11 @@
     border: 1px solid var(--color-border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
+  }
+
+  .ds-bg-dots {
+    background-image: radial-gradient(var(--color-grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
   .ds-focus-ring {

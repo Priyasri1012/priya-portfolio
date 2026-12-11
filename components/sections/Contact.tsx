@@ -1,19 +1,13 @@
 "use client";
 
 import { useState, type ComponentType, type SVGProps } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Mail,
-  Send,
-} from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { Heading, Text } from "@/components/ui/Typography";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { cn } from "@/lib/cn";
 import {
   CONTACT_CHANNELS,
@@ -39,15 +33,15 @@ const CHANNEL_STYLES: Record<
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet",
+    iconBox: "bg-violet-soft text-violet-ink",
     cardHover: "hover:border-violet/45",
   },
   mint: {
-    iconBox: "bg-mint-soft text-navy",
-    cardHover: "hover:border-mint-hover",
+    iconBox: "bg-mint-soft text-mint-ink",
+    cardHover: "hover:border-mint/70",
   },
   coral: {
-    iconBox: "bg-coral-soft text-navy",
+    iconBox: "bg-coral-soft text-coral-ink",
     cardHover: "hover:border-coral/55",
   },
 };
@@ -78,15 +72,11 @@ export function Contact() {
     >
       {/* Section Header */}
       <Reveal>
-        <div className="max-w-2xl">
-          <Text variant="eyebrow" className="mb-2.5">
-            {CONTACT_INTRO.eyebrow}
-          </Text>
-          <Heading as="h2" size="h1" className="mb-3.5">
-            {CONTACT_INTRO.heading}
-          </Heading>
-          <Text variant="lead">{CONTACT_INTRO.supportingText}</Text>
-        </div>
+        <SectionHeader
+          eyebrow={CONTACT_INTRO.eyebrow}
+          heading={CONTACT_INTRO.heading}
+          description={CONTACT_INTRO.supportingText}
+        />
       </Reveal>
 
       {/* Main Contact Grid */}
@@ -101,7 +91,7 @@ export function Contact() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-16 left-10 size-36 rounded-full bg-coral-soft/75 blur-2xl"
+              className="pointer-events-none absolute -bottom-16 left-10 size-36 rounded-full bg-coral-soft/65 blur-2xl"
             />
 
             <div className="relative">
@@ -151,7 +141,7 @@ export function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={`Copy email address ${CONTACT_DETAILS.email}`}
-                  className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-canvas px-3.5 py-1.5 text-xs font-medium text-navy transition-colors duration-150 hover:border-violet/40 hover:bg-violet-soft/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                  className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-canvas px-3.5 py-1.5 text-xs font-medium text-navy transition-colors duration-150 hover:border-violet/45 hover:bg-violet-soft/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
                 >
                   {copied ? (
                     <>
@@ -216,7 +206,7 @@ export function Contact() {
 
                   <span
                     aria-hidden="true"
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-canvas text-slate-muted transition-all duration-200 group-hover:border-violet/35 group-hover:bg-violet-soft/60 group-hover:text-violet"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-canvas text-slate-muted transition-all duration-200 group-hover:border-violet/40 group-hover:bg-violet-soft/65 group-hover:text-violet-ink"
                   >
                     <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>

@@ -118,14 +118,14 @@ function ProjectAbstractVisual({
     microservices: Layers,
     regression: ShieldCheck,
     api: Braces,
-    geospatial: Compass,
+    validation: Compass,
   };
 
   const labels: Record<Exclude<ProjectVisualKind, "automation">, string> = {
     microservices: "swagger · integration-flow",
     regression: "smoke · sanity · regression",
     api: "rest-contract · validation",
-    geospatial: "gis-layers · sql-checks",
+    validation: "web-qa · sql-validation",
   };
 
   const VisualIcon = icons[kind];

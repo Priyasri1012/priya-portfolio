@@ -36,9 +36,9 @@ export const HERO_PROFILE = {
   lastName: "Srinivasan",
   fullName: "Priya Srinivasan",
   title: "Senior QA Engineer",
-  subtitleRole: "SDET · Fintech & SaaS Domains",
+  subtitleRole: "Fintech & SaaS Domains",
   introduction:
-    "Delivering reliable, release-ready software across Fintech and SaaS platforms with 5+ years of experience in end-to-end quality assurance, API & microservices validation, UI test automation, and ISTQB-certified GenAI testing.",
+    "Delivering reliable, release-ready software across Fintech and SaaS platforms with 5+ years of experience in end-to-end quality assurance, API & microservices validation, UI test automation, and GenAI testing.",
   primaryCta: {
     label: "Get in Touch",
     href: "#contact",
@@ -87,7 +87,7 @@ export const HERO_WORKFLOW_STAGES: readonly WorkflowStage[] = [
     step: "04",
     title: "CI/CD & GenAI Quality",
     summary:
-      "Automated pipeline execution paired with ISTQB-certified LLM response evaluation and hallucination checks.",
+      "Automated pipeline execution paired with LLM response evaluation and hallucination checks.",
     tags: ["Jenkins", "GitHub Actions", "CT-GenAI"],
     accent: "navy",
   },

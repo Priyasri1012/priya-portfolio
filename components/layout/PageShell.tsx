@@ -4,15 +4,22 @@ import { cn } from "@/lib/cn";
 export interface PageShellProps {
   /** Optional header element rendered above `<main>` for clean landmark structure. */
   header?: ReactNode;
+  /** Optional footer element rendered below `<main>`. */
+  footer?: ReactNode;
   children: ReactNode;
   className?: string;
 }
 
 /**
  * Structural page shell establishing full-height canvas background,
- * skip-to-content accessibility link, and semantic header/main layout.
+ * skip-to-content accessibility link, and semantic header/main/footer layout.
  */
-export function PageShell({ header, children, className }: PageShellProps) {
+export function PageShell({
+  header,
+  footer,
+  children,
+  className,
+}: PageShellProps) {
   return (
     <div
       className={cn(
@@ -28,6 +35,7 @@ export function PageShell({ header, children, className }: PageShellProps) {
       </a>
       {header}
       <main className="flex-1">{children}</main>
+      {footer}
     </div>
   );
 }

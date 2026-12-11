@@ -210,9 +210,9 @@ export function Navbar() {
         id="mobile-primary-navigation"
         aria-hidden={!isMobileMenuOpen}
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-250 ease-out lg:hidden",
+          "absolute top-full right-0 left-0 grid transition-[grid-template-rows,opacity] duration-250 ease-out lg:hidden",
           isMobileMenuOpen
-            ? "visible grid-rows-[1fr] border-t border-border-subtle opacity-100"
+            ? "visible grid-rows-[1fr] border-t border-b border-border-subtle opacity-100 shadow-card"
             : "invisible pointer-events-none grid-rows-[0fr] opacity-0",
         )}
       >

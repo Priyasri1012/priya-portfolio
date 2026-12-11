@@ -26,7 +26,7 @@ export const EXPERIENCE_INTRO = {
   eyebrow: "CAREER JOURNEY",
   heading: "Professional Experience",
   supportingText:
-    "Over five years of progressive QA and SDET experience across Fintech, SaaS, and GIS platforms—combining structured manual testing, API validation, and UI automation.",
+    "Over five years of progressive QA and SDET experience across Fintech and SaaS platforms—combining structured manual testing, API validation, and UI automation.",
 } as const;
 
 /**

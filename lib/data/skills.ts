@@ -83,8 +83,8 @@ export const SKILL_CATEGORIES: readonly SkillCategoryGroup[] = [
   },
   {
     id: "api-data",
-    title: "API, Data & GIS Validation",
-    subtitle: "Contract consistency, backend queries, and geospatial analytics",
+    title: "API & Data Validation",
+    subtitle: "Contract consistency, REST endpoints, and SQL data checks",
     accent: "violet",
     skills: [
       "REST APIs",
@@ -93,8 +93,6 @@ export const SKILL_CATEGORIES: readonly SkillCategoryGroup[] = [
       "Postman",
       "JSON",
       "SQL",
-      "ArcGIS",
-      "QGIS",
       "Excel",
     ],
   },

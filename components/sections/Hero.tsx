@@ -43,23 +43,7 @@ export function Hero() {
 
           <h1 className="animate-fade-up-delay-1 mt-6 text-[2.375rem] leading-[1.06] font-bold tracking-[-0.035em] text-navy sm:text-5xl lg:text-[3.375rem] xl:text-[3.75rem]">
             {HERO_PROFILE.firstName}{" "}
-            <span className="relative inline-block text-violet">
-              {HERO_PROFILE.lastName}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 12"
-                fill="none"
-                preserveAspectRatio="none"
-                className="absolute -bottom-1.5 left-0 h-2.5 w-full text-coral"
-              >
-                <path
-                  d="M2 8.5C58 2.5 148 2 218 7.5"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            <span className="text-violet">{HERO_PROFILE.lastName}</span>
           </h1>
 
           <div className="animate-fade-up-delay-1 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">

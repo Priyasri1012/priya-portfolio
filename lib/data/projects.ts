@@ -9,7 +9,7 @@ export type ProjectVisualKind =
   | "microservices"
   | "regression"
   | "api"
-  | "geospatial";
+  | "validation";
 
 export interface ProjectInitiative {
   id: string;
@@ -33,7 +33,7 @@ export const PROJECTS_INTRO = {
   eyebrow: "SELECTED WORK",
   heading: "Projects & Testing Work",
   supportingText:
-    "Documented company testing initiatives and automation work delivered across Fintech, SaaS, and GIS platforms—focused on UI reliability, API consistency, and release readiness.",
+    "Documented company testing initiatives and automation work delivered across Fintech and SaaS platforms—focused on UI reliability, API consistency, and release readiness.",
 } as const;
 
 export const PROJECT_FILTERS: readonly ProjectFilterGroup[] = [
@@ -153,25 +153,25 @@ export const PROJECT_INITIATIVES: readonly ProjectInitiative[] = [
     accent: "violet",
   },
   {
-    id: "redleaf-gis-analytics",
-    name: "GIS Web Applications — Functional & SQL Data Validation",
+    id: "redleaf-web-validation",
+    name: "Enterprise Web Applications — Functional & SQL Data Validation",
     initiativeType: "Company Testing Initiative",
     employer: "Redleaf Technologies",
     timeframe: "Aug 2021 – Oct 2022",
     categoryLabel: "Web Application Testing",
     filterGroup: "Web & Application QA",
     shortDescription:
-      "Functional verification of GIS-based web applications paired with SQL-level validation supporting accurate geospatial analytics.",
+      "Functional verification of web applications paired with SQL-level data validation supporting reliable analytics workflows.",
     testingObjective:
-      "Improve application usability and verify backend geospatial data accuracy across mapping and analytics workflows.",
+      "Improve application usability and verify backend data accuracy across web workflows and reporting outputs.",
     testingApproach: [
-      "Verified end-to-end functionality of GIS web applications using ArcGIS and QGIS domain tooling.",
+      "Verified end-to-end functionality and usability across web application modules.",
       "Executed SQL-based data validation and defect tracking via Excel and JIRA.",
     ],
-    technologies: ["ArcGIS", "QGIS", "SQL", "Excel", "JIRA"],
+    technologies: ["SQL", "Excel", "JIRA"],
     documentedOutcome:
-      "Achieved a documented 25% improvement in system usability and supported reliable, accurate geospatial analytics.",
-    visualKind: "geospatial",
+      "Achieved a documented 25% improvement in system usability and supported reliable, accurate data analytics.",
+    visualKind: "validation",
     accent: "mint",
   },
 ] as const;

@@ -1,0 +1,81 @@
+/*
+ * Global Design Tokens
+ * Visual Identity: Warm editorial clarity for Priya Srinivasan (QA Engineer / SDET)
+ */
+
+:root {
+  /* Core Palette */
+  --color-bg-canvas: #FBFAF7;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-subtle: #F4F1EA;
+  --color-bg-muted: #ECE8DF;
+
+  --color-text-primary: #17233B;
+  --color-text-secondary: #68758B;
+  --color-text-muted: #828EA2;
+  --color-text-inverse: #FBFAF7;
+
+  /* Brand & Supporting Accents */
+  --color-accent-primary: #7657E8;
+  --color-accent-primary-hover: #6342D8;
+  --color-accent-primary-active: #5334C2;
+  --color-accent-primary-soft: #EFEBFD;
+
+  --color-accent-secondary: #FF806B;
+  --color-accent-secondary-hover: #F26A54;
+  --color-accent-secondary-soft: #FFF0ED;
+
+  --color-accent-mint: #B9F1D8;
+  --color-accent-mint-hover: #A2E8C8;
+  --color-accent-mint-soft: #E7FAF1;
+
+  /* Borders & Hairlines */
+  --color-border-subtle: #E8E3D9;
+  --color-border-default: #DCD5C7;
+  --color-border-strong: #C8BFB0;
+
+  /* Focus & Selection */
+  --color-focus-ring: #7657E8;
+  --color-selection-bg: rgba(118, 87, 232, 0.16);
+
+  /* Typography Scale */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.25rem;      /* 20px */
+  --font-size-2xl: 1.5rem;      /* 24px */
+  --font-size-3xl: 1.875rem;    /* 30px */
+  --font-size-4xl: 2.25rem;     /* 36px */
+  --font-size-5xl: 3rem;        /* 48px */
+
+  /* Spacing & Layout Rhythm */
+  --space-section-compact: clamp(2.5rem, 4vw, 3.5rem);
+  --space-section-default: clamp(3.5rem, 6vw, 5.5rem);
+  --space-section-spacious: clamp(4.5rem, 8vw, 7rem);
+
+  --container-sm: 44rem;   /* 704px */
+  --container-md: 56rem;   /* 896px */
+  --container-lg: 72rem;   /* 1152px */
+  --container-xl: 80rem;   /* 1280px */
+
+  /* Radii */
+  --radius-sm: 0.5rem;     /* 8px */
+  --radius-md: 0.75rem;    /* 12px */
+  --radius-lg: 1rem;       /* 16px */
+  --radius-xl: 1.5rem;     /* 24px */
+  --radius-pill: 9999px;
+
+  /* Elevation & Shadows (tinted with deep navy #17233B) */
+  --shadow-xs: 0 1px 2px rgba(23, 35, 59, 0.05);
+  --shadow-sm: 0 2px 8px -2px rgba(23, 35, 59, 0.06), 0 1px 3px rgba(23, 35, 59, 0.04);
+  --shadow-md: 0 10px 24px -6px rgba(23, 35, 59, 0.08), 0 4px 10px -4px rgba(23, 35, 59, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(23, 35, 59, 0.12), 0 8px 16px -8px rgba(23, 35, 59, 0.06);
+  --shadow-accent: 0 8px 20px -6px rgba(118, 87, 232, 0.35);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 340ms;
+}

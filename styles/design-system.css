@@ -1,0 +1,89 @@
+/*
+ * Reusable Semantic Design System Helpers
+ * Wrapped in @layer components so Tailwind utility overrides in `className` take precedence cleanly.
+ */
+
+@layer components {
+  .ds-display {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .ds-h1 {
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .ds-h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+    color: var(--color-text-primary);
+  }
+
+  .ds-h3 {
+    font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .ds-h4 {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .ds-lead {
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .ds-body {
+    font-size: var(--font-size-base);
+    line-height: 1.65;
+    color: var(--color-text-primary);
+  }
+
+  .ds-muted {
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .ds-eyebrow {
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-accent-primary);
+  }
+
+  .ds-surface-card {
+    background-color: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ds-focus-ring {
+    outline: none;
+  }
+
+  .ds-focus-ring:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}

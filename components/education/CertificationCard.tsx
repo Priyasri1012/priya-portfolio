@@ -19,16 +19,16 @@ const CERT_STYLES: Record<
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet-ink",
-    hoverBorder: "hover:border-violet/45",
+    iconBox: "bg-violet-soft text-violet-ink border border-violet-vivid/30",
+    hoverBorder: "hover:border-violet-vivid/45",
     badgeVariant: "lavender",
-    accentBar: "bg-violet",
+    accentBar: "from-violet-vivid to-indigo-brand",
   },
   mint: {
-    iconBox: "bg-mint-soft text-mint-ink",
-    hoverBorder: "hover:border-mint/70",
+    iconBox: "bg-mint-soft text-mint-ink border border-mint/40",
+    hoverBorder: "hover:border-mint/65",
     badgeVariant: "mint",
-    accentBar: "bg-mint",
+    accentBar: "from-mint to-violet-vivid",
   },
 };
 
@@ -45,15 +45,15 @@ export function CertificationCard({
     <Reveal delayMs={Math.min(100 + index * 80, 260)}>
       <article
         className={cn(
-          "group relative overflow-hidden rounded-panel border border-border-default bg-surface p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card sm:p-6",
+          "ds-offscreen-card group relative overflow-hidden rounded-panel border border-border-default bg-surface p-5 shadow-soft transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card sm:p-6",
           styles.hoverBorder,
         )}
       >
-        {/* Subtle side accent bar */}
+        {/* Subtle GPU-composited side gradient accent bar */}
         <span
           aria-hidden="true"
           className={cn(
-            "absolute top-5 bottom-5 left-0 w-1 rounded-r-full transition-all duration-200 group-hover:top-3 group-hover:bottom-3",
+            "absolute top-5 bottom-5 left-0 w-1 origin-center rounded-r-full bg-gradient-to-b transition-transform duration-200 group-hover:scale-y-115",
             styles.accentBar,
           )}
         />
@@ -72,7 +72,7 @@ export function CertificationCard({
 
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold tracking-[0.06em] text-slate-muted uppercase">
+                  <span className="text-xs font-semibold tracking-[0.07em] text-slate-muted uppercase">
                     {certification.issuer}
                   </span>
                   <Badge variant={styles.badgeVariant} size="sm">
@@ -93,13 +93,13 @@ export function CertificationCard({
 
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border-subtle/80 pt-3.5">
             <BadgeCheck
-              className="size-4 shrink-0 text-violet"
+              className="size-4 shrink-0 text-violet-ink"
               aria-hidden="true"
             />
             <span className="text-xs font-medium text-slate-muted">
               Credential ID:
             </span>
-            <code className="rounded-md border border-border-default bg-canvas px-2 py-0.5 font-mono text-xs font-semibold text-navy">
+            <code className="rounded-md border border-border-default bg-surface-subtle px-2.5 py-0.5 font-mono text-xs font-semibold text-navy">
               {certification.credentialId}
             </code>
           </div>

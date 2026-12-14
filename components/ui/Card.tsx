@@ -24,12 +24,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const CARD_VARIANT_CLASSES: Record<CardVariant, string> = {
   default: "bg-surface border border-border-subtle shadow-soft",
-  elevated: "bg-surface border border-border-subtle shadow-card",
+  elevated: "bg-surface border border-border-default shadow-card",
   outlined: "bg-canvas border border-border-default",
   subtle: "bg-surface-subtle border border-border-subtle",
-  lavender: "bg-violet-soft/65 border border-violet/20",
-  mint: "bg-mint-soft/85 border border-mint-hover/60",
-  coral: "bg-coral-soft/85 border border-coral/25",
+  lavender: "bg-violet-soft/80 border border-violet-vivid/25",
+  mint: "bg-mint-soft/85 border border-mint/35",
+  coral: "bg-coral-soft/85 border border-coral/30",
 };
 
 const CARD_PADDING_CLASSES: Record<CardPadding, string> = {
@@ -53,11 +53,11 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-card text-navy transition-all duration-200",
+        "rounded-card text-navy transition-[transform,border-color,box-shadow] duration-200 ease-out",
         CARD_VARIANT_CLASSES[variant],
         CARD_PADDING_CLASSES[padding],
         interactive &&
-          "hover:-translate-y-0.5 hover:border-violet/35 hover:shadow-card",
+          "hover:-translate-y-1 hover:border-violet-vivid/40 hover:shadow-card",
         className,
       )}
       {...props}

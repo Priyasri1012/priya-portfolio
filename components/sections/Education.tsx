@@ -19,7 +19,7 @@ export function Education() {
       id="education"
       spacing="default"
       surface="subtle"
-      className="border-t border-border-subtle/80"
+      className="relative overflow-hidden border-t border-border-subtle/80"
     >
       {/* Section Header */}
       <Reveal>

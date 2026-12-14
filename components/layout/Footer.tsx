@@ -1,49 +1,36 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { ArrowUp, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import {
+  FooterBackToTopButton,
+  FooterYear,
+} from "@/components/layout/FooterControls";
 import { LinkedinIcon } from "@/components/ui/BrandIcons";
 import { Container } from "@/components/ui/Container";
 import { CONTACT_DETAILS, FOOTER_CONTENT } from "@/lib/data/contact";
 import { NAV_ITEMS } from "@/lib/portfolio-data";
 
 /**
- * Portfolio footer with brand identity, section navigation, verified contact links,
- * dynamic copyright year, and accessible smooth back-to-top button.
+ * Portfolio footer rendered as a Server Component with lightweight interactive
+ * client islands for the Back-to-top button and dynamic copyright year.
  */
 export function Footer() {
-  const [currentYear, setCurrentYear] = useState<number>(2026);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setCurrentYear(new Date().getFullYear());
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  const handleBackToTop = () => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  };
-
   return (
-    <footer className="border-t border-border-default bg-canvas text-navy">
+    <footer className="relative border-t border-border-default bg-surface-subtle/60 text-navy">
+      {/* Subtle signature gradient hairline divider */}
+      <div
+        aria-hidden="true"
+        className="h-px w-full opacity-55 [background-image:var(--gradient-progress)]"
+      />
+
       <Container size="lg">
         <div className="py-10 sm:py-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
             {/* Identity & Closing Statement */}
             <div className="max-w-sm">
               <div className="flex items-center gap-2.5">
-                <span className="relative inline-flex size-8 items-center justify-center rounded-lg bg-navy text-xs font-bold tracking-wider text-canvas">
+                <span className="relative inline-flex size-8 items-center justify-center rounded-xl [background-image:var(--gradient-accent)] text-xs font-bold tracking-wider text-on-violet shadow-xs">
                   PS
                   <span
-                    className="absolute -top-0.5 -right-0.5 size-2 rounded-full border border-canvas bg-violet"
+                    className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full border-2 border-canvas bg-mint"
                     aria-hidden="true"
                   />
                 </span>
@@ -71,7 +58,7 @@ export function Footer() {
                 <a
                   key={item.id}
                   href={item.href}
-                  className="rounded-md py-1 text-sm font-medium text-slate-muted transition-colors duration-150 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                  className="rounded-md py-1 text-sm font-medium text-slate-muted transition-colors duration-150 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-vivid"
                 >
                   {item.label}
                 </a>
@@ -83,7 +70,7 @@ export function Footer() {
               <a
                 href={CONTACT_DETAILS.emailHref}
                 aria-label={`Email ${FOOTER_CONTENT.name}`}
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-default bg-surface text-navy transition-all duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-border-default bg-surface text-navy shadow-2xs transition-[border-color,background-color,color] duration-150 hover:border-violet-vivid/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-vivid"
               >
                 <Mail className="size-4" aria-hidden="true" />
               </a>
@@ -93,28 +80,20 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${FOOTER_CONTENT.name} on LinkedIn`}
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-default bg-surface text-navy transition-all duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-border-default bg-surface text-navy shadow-2xs transition-[border-color,background-color,color] duration-150 hover:border-violet-vivid/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-vivid"
               >
                 <LinkedinIcon className="size-4" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={handleBackToTop}
-                aria-label="Back to top"
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border-default bg-surface px-4 text-xs font-semibold text-navy shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
-              >
-                <span>Back to top</span>
-                <ArrowUp className="size-3.5" aria-hidden="true" />
-              </button>
+              <FooterBackToTopButton />
             </div>
           </div>
 
           <div className="mt-8 flex flex-col gap-2 border-t border-border-subtle pt-6 text-xs text-slate-muted sm:flex-row sm:items-center sm:justify-between">
             <p>
-              © {currentYear} {FOOTER_CONTENT.name}. All rights reserved.
+              © <FooterYear /> {FOOTER_CONTENT.name}. All rights reserved.
             </p>
-            <p className="font-medium text-navy/75">
+            <p className="font-medium text-navy/80">
               {FOOTER_CONTENT.role} · Quality Engineering Portfolio
             </p>
           </div>

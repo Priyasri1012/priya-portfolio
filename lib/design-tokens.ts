@@ -12,14 +12,16 @@ export const SITE_METADATA = {
 } as const;
 
 export const COLOR_PALETTE = {
-  background: "#FBFAF7",
+  background: "#F8FAFC",
   surface: "#FFFFFF",
-  surfaceSubtle: "#F4F1EA",
-  textPrimary: "#17233B",
-  textSecondary: "#68758B",
-  accentPrimary: "#7657E8",
-  accentSecondary: "#FF806B",
-  accentMint: "#B9F1D8",
+  surfaceSubtle: "#F1F5F9",
+  textPrimary: "#111827",
+  textSecondary: "#64748B",
+  accentPrimary: "#8B5CF6",
+  accentIndigo: "#312E81",
+  accentSecondary: "#FB7185",
+  accentMint: "#2DD4BF",
+  accentAmber: "#FBBF24",
 } as const;
 
 export const BREAKPOINTS = {

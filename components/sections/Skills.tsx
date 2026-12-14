@@ -19,7 +19,7 @@ export function Skills() {
       id="skills"
       spacing="default"
       surface="canvas"
-      className="border-t border-border-subtle/80"
+      className="relative overflow-hidden border-t border-border-subtle/80"
     >
       {/* Section Header */}
       <Reveal>
@@ -43,14 +43,13 @@ export function Skills() {
 
       {/* Professional Soft Skills Strip */}
       <Reveal delayMs={120}>
-        <div className="mt-8 rounded-panel border border-border-default bg-surface-subtle/65 px-5 py-4 sm:px-6 sm:py-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 rounded-panel border border-border-default bg-surface-subtle/80 px-5 py-4 shadow-xs sm:px-6 sm:py-5">
+          <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <Users
-                className="size-4 shrink-0 text-violet"
-                aria-hidden="true"
-              />
-              <span className="text-xs font-semibold tracking-[0.08em] text-navy uppercase">
+              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-indigo-soft text-violet-ink">
+                <Users className="size-4 shrink-0" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-semibold tracking-[0.09em] text-navy uppercase">
                 Core Engineering Strengths
               </span>
             </div>
@@ -59,7 +58,7 @@ export function Skills() {
               {SOFT_SKILLS.map((trait) => (
                 <span
                   key={trait}
-                  className="inline-flex rounded-full border border-border-default bg-surface px-3 py-1 text-xs font-medium text-navy transition-colors duration-150 hover:border-violet/40"
+                  className="inline-flex rounded-full border border-border-default bg-surface px-3.5 py-1 text-xs font-medium text-navy shadow-2xs transition-colors duration-150 hover:border-violet-vivid/45 hover:bg-violet-soft/55"
                 >
                   {trait}
                 </span>

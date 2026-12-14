@@ -13,6 +13,7 @@
   /* Color Tokens */
   --color-canvas: var(--color-bg-canvas);
   --color-surface: var(--color-bg-elevated);
+  --color-surface-elevated: var(--color-bg-elevated-2);
   --color-surface-subtle: var(--color-bg-subtle);
   --color-surface-muted: var(--color-bg-muted);
 
@@ -22,10 +23,14 @@
   --color-text-subtle: var(--color-text-muted);
 
   --color-violet: var(--color-accent-primary);
+  --color-violet-vivid: var(--color-accent-primary-vivid);
   --color-violet-hover: var(--color-accent-primary-hover);
   --color-violet-soft: var(--color-accent-primary-soft);
   --color-on-violet: var(--color-on-accent-primary);
   --color-violet-ink: var(--color-violet-ink);
+
+  --color-indigo-brand: var(--color-accent-indigo);
+  --color-indigo-soft: var(--color-accent-indigo-soft);
 
   --color-coral: var(--color-accent-secondary);
   --color-coral-hover: var(--color-accent-secondary-hover);
@@ -39,7 +44,13 @@
   --color-mint-ink: var(--color-mint-ink);
   --color-on-mint: var(--color-on-mint);
 
+  --color-amber: var(--color-accent-amber);
+  --color-amber-soft: var(--color-accent-amber-soft);
+  --color-amber-ink: var(--color-amber-ink);
+  --color-on-amber: var(--color-on-amber);
+
   --color-code-bg: var(--color-code-bg);
+  --color-code-surface: var(--color-code-surface);
   --color-code-text: var(--color-code-text);
   --color-code-muted: var(--color-code-muted);
   --color-code-pill: var(--color-code-pill);
@@ -61,11 +72,9 @@
 
 @keyframes fade-slide-up {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -76,26 +85,26 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
 }
 
 @keyframes gentle-pulse {
   0%,
   100% {
-    opacity: 0.65;
+    opacity: 0.72;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.14);
   }
 }
 
 @keyframes modal-scale-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(6px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -106,21 +115,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.25rem;
     background-color: var(--color-bg-canvas);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Applied momentarily only when user switches theme to avoid FOUC on initial load */
-  html.theme-transition,
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
-    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-    transition-duration: 220ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Targeted root transition avoids full-DOM wildcard style recalculations on theme swap */
+  html.theme-transition body {
+    transition: background-color 140ms var(--ease-standard), color 140ms var(--ease-standard);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -162,21 +166,39 @@
   }
 }
 
+@layer components {
+  /* Zero-re-render DOM-driven scroll reveals (opacity + transform only) */
+  [data-reveal] {
+    transition: opacity 380ms var(--ease-standard), transform 380ms var(--ease-standard);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  [data-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer utilities {
   .animate-fade-up {
-    animation: fade-slide-up 520ms var(--ease-standard) both;
+    animation: fade-slide-up 360ms var(--ease-standard) both;
   }
 
   .animate-fade-up-delay-1 {
-    animation: fade-slide-up 520ms var(--ease-standard) 90ms both;
+    animation: fade-slide-up 380ms var(--ease-standard) 40ms both;
   }
 
   .animate-fade-up-delay-2 {
-    animation: fade-slide-up 520ms var(--ease-standard) 180ms both;
+    animation: fade-slide-up 400ms var(--ease-standard) 80ms both;
   }
 
   .animate-fade-up-delay-3 {
-    animation: fade-slide-up 520ms var(--ease-standard) 260ms both;
+    animation: fade-slide-up 420ms var(--ease-standard) 110ms both;
   }
 
   .animate-float-slow {
@@ -192,7 +214,19 @@
   }
 
   .animate-modal-in {
-    animation: modal-scale-in 220ms var(--ease-standard) both;
+    animation: modal-scale-in 180ms var(--ease-standard) both;
+  }
+
+  /* Pause offscreen decorative floaters cleanly without React re-renders */
+  [data-hero-offscreen="true"] .animate-float-slow,
+  [data-hero-offscreen="true"] .animate-float-delayed {
+    animation-play-state: paused;
+  }
+
+  /* Skip layout & style recalc work for individual offscreen cards without whole-section scroll spikes */
+  .ds-offscreen-card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 340px;
   }
 
   /* Theme-aware icon visibility without SSR/client hydration mismatch */

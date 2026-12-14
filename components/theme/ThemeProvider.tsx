@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -80,16 +81,7 @@ function applyThemeToDocument(theme: ThemeMode, animate: boolean) {
   const root = document.documentElement;
 
   if (animate) {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (!prefersReducedMotion) {
-      root.classList.add("theme-transition");
-      window.setTimeout(() => {
-        root.classList.remove("theme-transition");
-      }, 260);
-    }
+    root.classList.add("theme-transition");
   }
 
   root.setAttribute("data-theme", theme);
@@ -143,8 +135,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme(next);
   }, [setTheme]);
 
+  const contextValue = useMemo(
+    () => ({ theme, toggleTheme, setTheme }),
+    [theme, toggleTheme, setTheme],
+  );
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );

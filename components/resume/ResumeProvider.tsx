@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -19,10 +20,12 @@ interface ResumeContextValue {
 const ResumeContext = createContext<ResumeContextValue | null>(null);
 
 /**
- * Coordinates the global Resume Viewer modal and restores keyboard focus
- * back to whichever button opened the dialog.
+ * Coordinates the lazily mounted, persistent Resume Viewer modal and restores
+ * keyboard focus back to whichever button opened the dialog. Defers mounting
+ * the modal subtree and PDF iframe until first user open, then caches it.
  */
 export function ResumeProvider({ children }: { children: ReactNode }) {
+  const [hasLoadedModal, setHasLoadedModal] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const triggerElementRef = useRef<HTMLElement | null>(null);
 
@@ -30,6 +33,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     if (document.activeElement instanceof HTMLElement) {
       triggerElementRef.current = document.activeElement;
     }
+    setHasLoadedModal(true);
     setIsOpen(true);
   }, []);
 
@@ -43,12 +47,17 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const contextValue = useMemo(
+    () => ({ isOpen, openResumeModal, closeResumeModal }),
+    [isOpen, openResumeModal, closeResumeModal],
+  );
+
   return (
-    <ResumeContext.Provider
-      value={{ isOpen, openResumeModal, closeResumeModal }}
-    >
+    <ResumeContext.Provider value={contextValue}>
       {children}
-      <ResumeModal isOpen={isOpen} onClose={closeResumeModal} />
+      {hasLoadedModal ? (
+        <ResumeModal isOpen={isOpen} onClose={closeResumeModal} />
+      ) : null}
     </ResumeContext.Provider>
   );
 }

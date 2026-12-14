@@ -17,24 +17,29 @@ const PILLAR_STYLES: Record<
   ApproachPillar["accent"],
   {
     iconBox: string;
-    topRule: string;
+    topStrip: string;
+    hoverBorder: string;
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet-ink",
-    topRule: "group-hover:border-t-violet",
+    iconBox: "bg-violet-soft text-violet-ink border border-violet-vivid/30",
+    topStrip: "from-violet-vivid to-indigo-brand",
+    hoverBorder: "hover:border-violet-vivid/45",
   },
   mint: {
-    iconBox: "bg-mint-soft text-mint-ink",
-    topRule: "group-hover:border-t-mint",
+    iconBox: "bg-mint-soft text-mint-ink border border-mint/40",
+    topStrip: "from-mint to-violet-vivid/60",
+    hoverBorder: "hover:border-mint/60",
   },
   coral: {
-    iconBox: "bg-coral-soft text-coral-ink",
-    topRule: "group-hover:border-t-coral",
+    iconBox: "bg-coral-soft text-coral-ink border border-coral/35",
+    topStrip: "from-coral to-amber",
+    hoverBorder: "hover:border-coral/50",
   },
   navy: {
-    iconBox: "bg-surface-muted text-navy",
-    topRule: "group-hover:border-t-navy",
+    iconBox: "bg-amber-soft text-amber-ink border border-amber/35",
+    topStrip: "from-indigo-brand to-mint",
+    hoverBorder: "hover:border-amber/55",
   },
 };
 
@@ -48,8 +53,14 @@ export function About() {
       id="about"
       spacing="default"
       surface="subtle"
-      className="border-t border-border-subtle/80"
+      className="relative overflow-hidden border-t border-border-subtle/80"
     >
+      {/* Subtle radial ambient wash (zero CSS blur filter cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-1/4 size-[24rem] rounded-full opacity-55 [background:radial-gradient(circle,var(--color-accent-primary-soft)_0%,transparent_70%)]"
+      />
+
       {/* Section Header */}
       <Reveal>
         <SectionHeader
@@ -59,55 +70,64 @@ export function About() {
         />
       </Reveal>
 
-      {/* Main Complementary Layout: Summary (Left) + Experience Highlight (Right) */}
-      <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+      {/* Main Complementary Layout: Editorial Summary Card (Left) + Experience Signature Card (Right) */}
+      <div className="relative mt-10 grid grid-cols-1 items-stretch gap-7 lg:mt-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Area — Structured Professional Summary */}
-        <Reveal delayMs={60} className="lg:col-span-7">
-          <div className="space-y-5 text-base leading-[1.75] text-navy/90 sm:text-[1.03125rem]">
-            {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
-              <p
-                key={paragraph.slice(0, 24)}
-                className={cn(
-                  index === 0 &&
-                    "border-l-2 border-violet/50 pl-4 font-medium text-navy sm:pl-5",
-                )}
-              >
-                {paragraph}
-              </p>
-            ))}
+        <Reveal delayMs={60} className="flex lg:col-span-7">
+          <div className="flex w-full flex-col justify-between rounded-panel border border-border-subtle bg-surface p-6 shadow-soft sm:p-8">
+            <div className="space-y-5 text-base leading-[1.76] text-navy/90 sm:text-[1.03125rem]">
+              {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
+                <p
+                  key={paragraph.slice(0, 24)}
+                  className={cn(
+                    index === 0
+                      ? "rounded-r-xl border-l-3 border-violet-vivid bg-violet-soft/35 py-2.5 pr-4 pl-4 font-medium text-navy sm:pl-5"
+                      : "text-slate-muted",
+                  )}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </Reveal>
 
         {/* Right Area — Distinctive Experience Highlight */}
-        <Reveal delayMs={130} className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-panel border border-border-default border-t-2 border-t-violet/60 bg-surface p-6 shadow-card sm:p-8">
+        <Reveal delayMs={130} className="flex lg:col-span-5">
+          <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-panel border border-border-default bg-surface p-6 shadow-card sm:p-8">
+            {/* Top gradient rule */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 [background-image:var(--gradient-progress)]"
+            />
+
             {/* Subtle decorative geometric shapes */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-violet-soft/75"
+              className="pointer-events-none absolute -top-12 -right-12 size-40 rounded-full bg-violet-soft/75"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-14 -right-6 size-20 rounded-full bg-mint-soft/85"
+              className="pointer-events-none absolute top-14 -right-6 size-24 rounded-full bg-mint-soft/80"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-10 bottom-4 size-3 rounded-full bg-coral/70"
+              className="pointer-events-none absolute right-10 bottom-4 size-3.5 rounded-full bg-amber/75"
             />
 
             <div className="relative">
               <span className="ds-eyebrow block">Verified Track Record</span>
 
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="text-5xl font-bold tracking-[-0.04em] text-navy sm:text-6xl">
-                  5<span className="text-violet">+</span>
+              <div className="mt-3 flex items-baseline gap-2.5">
+                <span className="ds-gradient-text text-5xl font-bold tracking-[-0.04em] sm:text-6xl">
+                  5+
                 </span>
                 <span className="text-2xl font-semibold tracking-[-0.02em] text-navy sm:text-3xl">
                   Years
                 </span>
               </div>
 
-              <p className="mt-2 text-base font-semibold text-navy">
+              <p className="mt-2.5 text-base font-semibold text-navy">
                 {ABOUT_CONTENT.experienceHighlight.label}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-slate-muted">
@@ -117,17 +137,17 @@ export function About() {
               <div className="my-6 border-t border-border-subtle" />
 
               <div className="space-y-2.5">
-                <p className="text-xs font-semibold tracking-[0.08em] text-slate-muted uppercase">
+                <p className="text-xs font-semibold tracking-[0.09em] text-slate-muted uppercase">
                   Credentials
                 </p>
                 {ABOUT_CONTENT.experienceHighlight.certifications.map(
                   (credential) => (
                     <div
                       key={credential}
-                      className="flex items-start gap-2.5 rounded-xl border border-border-subtle/80 bg-canvas/85 px-3 py-2.5 text-xs font-medium text-navy sm:text-[0.8125rem]"
+                      className="flex items-start gap-2.5 rounded-xl border border-border-subtle bg-surface-subtle/75 px-3.5 py-2.5 text-xs font-medium text-navy transition-colors duration-200 hover:border-violet-vivid/40 sm:text-[0.8125rem]"
                     >
                       <Award
-                        className="mt-0.5 size-4 shrink-0 text-violet"
+                        className="mt-0.5 size-4 shrink-0 text-violet-ink"
                         aria-hidden="true"
                       />
                       <span>{credential}</span>
@@ -142,7 +162,7 @@ export function About() {
 
       {/* Professional Approach Highlights */}
       <Reveal delayMs={160}>
-        <div className="mt-14 pt-2 sm:mt-16">
+        <div className="relative mt-14 pt-2 sm:mt-16">
           <div className="mb-7 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <Text variant="eyebrow" className="mb-1.5">
@@ -154,7 +174,7 @@ export function About() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {ABOUT_CONTENT.pillars.map((pillar) => {
               const Icon = PILLAR_ICONS[pillar.id];
               const styles = PILLAR_STYLES[pillar.accent];
@@ -163,14 +183,22 @@ export function About() {
                 <article
                   key={pillar.id}
                   className={cn(
-                    "group border-t-2 border-t-border-default pt-5 transition-colors duration-200",
-                    styles.topRule,
+                    "group relative overflow-hidden rounded-2xl border border-border-subtle bg-surface p-5 shadow-soft transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card sm:p-6",
+                    styles.hoverBorder,
                   )}
                 >
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r opacity-75 transition-opacity duration-200 group-hover:opacity-100",
+                      styles.topStrip,
+                    )}
+                  />
+
                   <div className="flex items-start gap-4">
                     <div
                       className={cn(
-                        "flex size-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:-translate-y-0.5",
+                        "flex size-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105",
                         styles.iconBox,
                       )}
                     >
@@ -179,14 +207,14 @@ export function About() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs font-semibold text-slate-muted">
+                        <span className="rounded-md bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-muted">
                           {pillar.number}
                         </span>
                         <h4 className="text-base font-semibold tracking-[-0.015em] text-navy sm:text-[1.0625rem]">
                           {pillar.title}
                         </h4>
                       </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-muted sm:text-[0.9375rem]">
+                      <p className="mt-2 text-sm leading-relaxed text-slate-muted sm:text-[0.9375rem]">
                         {pillar.description}
                       </p>
                     </div>

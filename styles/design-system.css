@@ -5,17 +5,17 @@
 
 @layer components {
   .ds-display {
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-weight: 700;
+    font-size: clamp(2.4rem, 4.8vw, 3.85rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    font-weight: 750;
     color: var(--color-text-primary);
   }
 
   .ds-h1 {
-    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+    line-height: 1.14;
+    letter-spacing: -0.028em;
     font-weight: 700;
     color: var(--color-text-primary);
   }
@@ -45,7 +45,7 @@
   }
 
   .ds-lead {
-    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    font-size: clamp(1.0625rem, 1.45vw, 1.2rem);
     line-height: 1.65;
     color: var(--color-text-secondary);
   }
@@ -65,10 +65,17 @@
   .ds-eyebrow {
     font-size: var(--font-size-xs);
     line-height: 1.3;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--color-violet-ink);
+  }
+
+  .ds-gradient-text {
+    background-image: var(--gradient-accent-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .ds-surface-card {
@@ -78,9 +85,23 @@
     box-shadow: var(--shadow-sm);
   }
 
+  .ds-surface-elevated {
+    background-color: var(--color-bg-elevated-2);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
   .ds-bg-dots {
-    background-image: radial-gradient(var(--color-grid-dot) 1px, transparent 1px);
+    background-image: radial-gradient(var(--color-grid-dot) 1.25px, transparent 1.25px);
     background-size: 22px 22px;
+  }
+
+  .ds-bg-grid {
+    background-image:
+      linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   .ds-focus-ring {

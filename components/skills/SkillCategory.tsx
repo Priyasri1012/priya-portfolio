@@ -6,8 +6,8 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
-import { Reveal } from "@/components/ui/Reveal";
 import { SkillBadge } from "@/components/skills/SkillBadge";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import type { SkillCategoryGroup } from "@/lib/data/skills";
 
@@ -29,29 +29,29 @@ const CATEGORY_ACCENT_STYLES: Record<
   SkillCategoryGroup["accent"],
   {
     iconBox: string;
-    topBorder: string;
+    topStrip: string;
     cardHover: string;
   }
 > = {
   violet: {
-    iconBox: "bg-violet-soft text-violet-ink",
-    topBorder: "border-t-violet/55",
-    cardHover: "hover:border-violet/45",
+    iconBox: "bg-violet-soft text-violet-ink border border-violet-vivid/30",
+    topStrip: "from-violet-vivid to-indigo-brand",
+    cardHover: "hover:border-violet-vivid/45",
   },
   mint: {
-    iconBox: "bg-mint-soft text-mint-ink",
-    topBorder: "border-t-mint/70",
-    cardHover: "hover:border-mint/75",
+    iconBox: "bg-mint-soft text-mint-ink border border-mint/40",
+    topStrip: "from-mint to-violet-vivid/70",
+    cardHover: "hover:border-mint/65",
   },
   coral: {
-    iconBox: "bg-coral-soft text-coral-ink",
-    topBorder: "border-t-coral/65",
+    iconBox: "bg-coral-soft text-coral-ink border border-coral/35",
+    topStrip: "from-coral to-amber",
     cardHover: "hover:border-coral/55",
   },
   navy: {
-    iconBox: "bg-surface-subtle text-navy",
-    topBorder: "border-t-border-strong",
-    cardHover: "hover:border-border-strong",
+    iconBox: "bg-amber-soft text-amber-ink border border-amber/35",
+    topStrip: "from-indigo-brand to-mint",
+    cardHover: "hover:border-amber/55",
   },
 };
 
@@ -66,12 +66,19 @@ export function SkillCategory({ category, index }: SkillCategoryProps) {
     <Reveal delayMs={Math.min(index * 60, 240)}>
       <article
         className={cn(
-          "group flex h-full flex-col rounded-panel border border-border-subtle border-t-2 bg-surface p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card sm:p-6",
-          styles.topBorder,
+          "ds-offscreen-card group relative flex h-full flex-col overflow-hidden rounded-panel border border-border-subtle bg-surface p-5 shadow-soft transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-card sm:p-6",
           styles.cardHover,
         )}
       >
-        <div className="flex items-start gap-3.5">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-0 top-0 h-1 bg-gradient-to-r",
+            styles.topStrip,
+          )}
+        />
+
+        <div className="flex items-start gap-3.5 pt-1">
           <div
             className={cn(
               "flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105",

@@ -26,18 +26,18 @@ interface ButtonContentProps {
 }
 
 const BUTTON_BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-all duration-200 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50";
+  "group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-[transform,opacity,background-color,border-color,color,filter] duration-150 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-vivid active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-violet text-on-violet shadow-violet hover:-translate-y-px hover:bg-violet-hover",
+    "[background-image:var(--gradient-accent)] text-on-violet border border-violet-vivid/40 shadow-violet hover:-translate-y-0.5 hover:brightness-110",
   secondary:
-    "bg-navy text-canvas shadow-soft hover:-translate-y-px hover:bg-navy-hover",
+    "bg-navy text-canvas border border-navy/20 shadow-soft hover:-translate-y-0.5 hover:bg-navy-hover",
   coral:
-    "bg-coral text-on-coral shadow-soft hover:-translate-y-px hover:bg-coral-hover",
-  mint: "bg-mint text-on-mint shadow-soft hover:-translate-y-px hover:bg-mint-hover",
+    "bg-coral text-on-coral border border-coral-hover/40 shadow-soft hover:-translate-y-0.5 hover:bg-coral-hover",
+  mint: "bg-mint text-on-mint border border-mint-hover/40 shadow-soft hover:-translate-y-0.5 hover:bg-mint-hover",
   outline:
-    "border border-border-default bg-surface text-navy shadow-xs hover:-translate-y-px hover:border-violet/50 hover:bg-violet-soft/60",
+    "border border-border-default bg-surface/95 text-navy shadow-xs hover:-translate-y-0.5 hover:border-violet-vivid/55 hover:bg-violet-soft/65 hover:text-violet-ink",
   ghost:
     "bg-transparent text-navy hover:bg-surface-subtle hover:text-violet-ink",
 };

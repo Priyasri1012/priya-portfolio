@@ -32,9 +32,9 @@ export function Projects() {
       id="projects"
       spacing="default"
       surface="subtle"
-      className="border-t border-border-subtle/80"
+      className="relative overflow-hidden border-t border-border-subtle/80"
     >
-      {/* Header + Filter Controls */}
+      {/* Header + Segmented Filter Capsule */}
       <Reveal>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
@@ -47,7 +47,7 @@ export function Projects() {
           <div
             role="group"
             aria-label="Filter testing initiatives by category"
-            className="flex flex-wrap gap-2 lg:shrink-0"
+            className="inline-flex w-fit max-w-full flex-wrap gap-1.5 rounded-2xl border border-border-default bg-surface/90 p-1.5 shadow-xs sm:rounded-full lg:shrink-0"
           >
             {PROJECT_FILTERS.map((filter) => {
               const isSelected = activeFilter === filter;
@@ -58,10 +58,10 @@ export function Projects() {
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(filter)}
                   className={cn(
-                    "inline-flex min-h-10 cursor-pointer items-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet active:scale-[0.985] sm:text-[0.8125rem]",
+                    "inline-flex min-h-9 cursor-pointer items-center whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-medium transition-[background-color,color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-vivid active:scale-[0.98] sm:text-[0.8125rem]",
                     isSelected
-                      ? "bg-violet text-on-violet shadow-violet"
-                      : "border border-border-default bg-surface text-navy hover:border-violet/45 hover:bg-violet-soft/55 hover:text-violet-ink",
+                      ? "[background-image:var(--gradient-accent)] font-semibold text-on-violet shadow-xs"
+                      : "text-slate-muted hover:bg-surface-subtle hover:text-navy",
                   )}
                 >
                   {filter}

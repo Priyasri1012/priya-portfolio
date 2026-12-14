@@ -30,7 +30,7 @@ export function ProjectDetails({
       <div className="overflow-hidden">
         <div className="space-y-4">
           {/* Testing Objective */}
-          <div className="rounded-xl border border-border-subtle/80 bg-canvas p-3.5 sm:p-4">
+          <div className="rounded-xl border border-border-subtle bg-surface-subtle/65 p-3.5 sm:p-4">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.07em] text-violet-ink uppercase">
               <Target className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Testing Objective</span>
@@ -43,7 +43,10 @@ export function ProjectDetails({
           {/* Testing Approach */}
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.07em] text-navy uppercase">
-              <Layers className="size-3.5 shrink-0 text-violet" aria-hidden="true" />
+              <Layers
+                className="size-3.5 shrink-0 text-violet-ink"
+                aria-hidden="true"
+              />
               <span>Testing Approach</span>
             </div>
             <ul className="mt-2 space-y-2">
@@ -53,7 +56,7 @@ export function ProjectDetails({
                   className="flex items-start gap-2 text-xs leading-relaxed text-slate-muted sm:text-[0.84375rem]"
                 >
                   <CheckCircle2
-                    className="mt-0.5 size-3.5 shrink-0 text-violet"
+                    className="mt-0.5 size-3.5 shrink-0 text-violet-ink"
                     aria-hidden="true"
                   />
                   <span>{step}</span>
@@ -63,7 +66,7 @@ export function ProjectDetails({
           </div>
 
           {/* Documented Outcome */}
-          <div className="rounded-xl border border-mint/45 bg-mint-soft/65 px-3.5 py-3">
+          <div className="rounded-xl border border-mint/40 border-l-4 border-l-mint bg-mint-soft/65 px-3.5 py-3">
             <p className="text-[11px] font-semibold tracking-[0.08em] text-mint-ink uppercase">
               Documented Outcome
             </p>

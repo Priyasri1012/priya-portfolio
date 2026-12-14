@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export interface RevealProps {
@@ -10,62 +10,99 @@ export interface RevealProps {
   delayMs?: number;
 }
 
-/**
- * Scroll-triggered subtle reveal wrapper that honors `prefers-reduced-motion`.
- */
-export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+let sharedObserver: IntersectionObserver | null = null;
+let reducedMotionCached: boolean | null = null;
+const pendingInit = new Set<HTMLElement>();
+let initFrameId: number | null = null;
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const prefersReducedMotion = window.matchMedia(
+function isReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  if (reducedMotionCached === null) {
+    reducedMotionCached = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+  }
+  return reducedMotionCached;
+}
 
-    if (prefersReducedMotion) {
-      const frame = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(frame);
-    }
-
-    const isNearViewport = () => {
-      const rect = element.getBoundingClientRect();
-      return rect.top <= window.innerHeight + 40;
-    };
-
-    if (isNearViewport()) {
-      const frame = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(frame);
-    }
-
-    const observer = new IntersectionObserver(
+function getSharedObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
+            (entry.target as HTMLElement).dataset.reveal = "visible";
+            sharedObserver?.unobserve(entry.target);
           }
         }
       },
       { threshold: 0.01, rootMargin: "0px 0px 40px 0px" },
     );
+  }
+  return sharedObserver;
+}
 
-    observer.observe(element);
-    return () => observer.disconnect();
+function flushInitialBatch() {
+  initFrameId = null;
+  if (pendingInit.size === 0) return;
+
+  const elements = Array.from(pendingInit);
+  pendingInit.clear();
+
+  if (isReducedMotion()) return;
+
+  const cutoff = window.innerHeight + 60;
+  // Read all positions first before mutating DOM to prevent layout thrashing
+  const offscreen = elements.filter(
+    (el) => el.getBoundingClientRect().top > cutoff,
+  );
+
+  if (offscreen.length === 0) return;
+
+  const observer = getSharedObserver();
+  for (const el of offscreen) {
+    el.dataset.reveal = "pending";
+    observer.observe(el);
+  }
+}
+
+function registerReveal(el: HTMLElement) {
+  pendingInit.add(el);
+  if (initFrameId === null) {
+    initFrameId = window.requestAnimationFrame(flushInitialBatch);
+  }
+}
+
+/**
+ * High-performance scroll-triggered reveal wrapper backed by a single batched rAF
+ * registration pass and a single shared IntersectionObserver (zero React re-renders,
+ * zero style mutations on initially visible above-the-fold elements).
+ */
+export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    registerReveal(element);
+
+    return () => {
+      pendingInit.delete(element);
+      sharedObserver?.unobserve(element);
+    };
   }, []);
 
   return (
     <div
       ref={ref}
       data-reveal=""
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={cn(
-        "transition-all duration-500 ease-out will-change-[opacity,transform]",
-        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
-        className,
-      )}
+      style={
+        delayMs > 0
+          ? ({ "--reveal-delay": `${delayMs}ms` } as React.CSSProperties)
+          : undefined
+      }
+      className={cn(className)}
     >
       {children}
     </div>

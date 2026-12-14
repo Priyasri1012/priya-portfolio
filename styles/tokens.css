@@ -1,61 +1,77 @@
 /*
- * Global Design Tokens — Light & Dark Themes
- * Preserves exact Light Mode brand palette while providing a deliberately
- * engineered high-contrast Dark Mode palette.
+ * Global Design Tokens — Art-Directed Light & Dark Themes
+ * Midnight Navy, Deep Indigo, Electric Violet, Mint Teal, Soft Coral & Warm Amber.
  */
 
 :root {
   color-scheme: light;
 
   /* Core Surfaces (Light Mode) */
-  --color-bg-canvas: #FBFAF7;
+  --color-bg-canvas: #F8FAFC;
   --color-bg-elevated: #FFFFFF;
-  --color-bg-subtle: #F4F1EA;
-  --color-bg-muted: #ECE8DF;
+  --color-bg-elevated-2: #F8FAFC;
+  --color-bg-subtle: #F1F5F9;
+  --color-bg-muted: #E2E8F0;
 
   /* Typography Ink (Light Mode) */
-  --color-text-primary: #17233B;
-  --color-text-primary-hover: #233252;
-  --color-text-secondary: #68758B;
-  --color-text-muted: #7C889C;
-  --color-text-inverse: #FBFAF7;
+  --color-text-primary: #111827;
+  --color-text-primary-hover: #1E293B;
+  --color-text-secondary: #5E6B80;
+  --color-text-muted: #475569;
+  --color-text-inverse: #F8FAFC;
 
   /* Brand & Supporting Accents (Light Mode) */
-  --color-accent-primary: #7657E8;
-  --color-accent-primary-hover: #6342D8;
-  --color-accent-primary-active: #5334C2;
-  --color-accent-primary-soft: #EFEBFD;
+  --color-accent-primary: #7C3AED;
+  --color-accent-primary-vivid: #8B5CF6;
+  --color-accent-primary-hover: #6D28D9;
+  --color-accent-primary-active: #5B21B6;
+  --color-accent-primary-soft: #F3EEFF;
   --color-on-accent-primary: #FFFFFF;
-  --color-violet-ink: #6342D8;
+  --color-violet-ink: #6D28D9;
 
-  --color-accent-secondary: #FF806B;
-  --color-accent-secondary-hover: #F26A54;
-  --color-accent-secondary-soft: #FFF0ED;
-  --color-coral-ink: #17233B;
-  --color-on-coral: #17233B;
+  --color-accent-indigo: #312E81;
+  --color-accent-indigo-soft: #EEF2FF;
 
-  --color-accent-mint: #B9F1D8;
-  --color-accent-mint-hover: #9BE3C2;
-  --color-accent-mint-soft: #E7FAF1;
-  --color-mint-ink: #17233B;
-  --color-on-mint: #17233B;
+  --color-accent-secondary: #FB7185;
+  --color-accent-secondary-hover: #F43F5E;
+  --color-accent-secondary-soft: #FFF1F3;
+  --color-coral-ink: #BE123C;
+  --color-on-coral: #111827;
 
-  /* Code / Blueprint Surface (Always dark-ink legible) */
-  --color-code-bg: #17233B;
-  --color-code-text: #FBFAF7;
-  --color-code-muted: rgba(251, 250, 247, 0.7);
-  --color-code-pill: rgba(255, 255, 255, 0.12);
+  --color-accent-mint: #2DD4BF;
+  --color-accent-mint-hover: #14B8A6;
+  --color-accent-mint-soft: #E6FCF8;
+  --color-mint-ink: #0F766E;
+  --color-on-mint: #111827;
+
+  --color-accent-amber: #FBBF24;
+  --color-accent-amber-soft: #FEF7E0;
+  --color-amber-ink: #B45309;
+  --color-on-amber: #111827;
+
+  /* Code / Quality-Blueprint Surface */
+  --color-code-bg: #0F172A;
+  --color-code-surface: #1E293B;
+  --color-code-text: #F8FAFC;
+  --color-code-muted: rgba(248, 250, 252, 0.72);
+  --color-code-pill: rgba(255, 255, 255, 0.1);
 
   /* Borders & Hairlines */
-  --color-border-subtle: #E8E3D9;
-  --color-border-default: #DCD5C7;
-  --color-border-strong: #C8BFB0;
+  --color-border-subtle: #E2E8F0;
+  --color-border-default: #CBD5E1;
+  --color-border-strong: #94A3B8;
 
-  /* Focus, Selection & Backdrop */
-  --color-focus-ring: #7657E8;
-  --color-selection-bg: rgba(118, 87, 232, 0.16);
-  --color-grid-dot: rgba(23, 35, 59, 0.08);
-  --color-backdrop: rgba(23, 35, 59, 0.55);
+  /* Focus, Selection, Grid & Backdrop */
+  --color-focus-ring: #8B5CF6;
+  --color-selection-bg: rgba(139, 92, 246, 0.18);
+  --color-grid-dot: rgba(49, 46, 129, 0.09);
+  --color-grid-line: rgba(17, 24, 39, 0.045);
+  --color-backdrop: rgba(11, 16, 32, 0.62);
+
+  /* Signature Gradients */
+  --gradient-accent: linear-gradient(135deg, #7C3AED 0%, #4F46E5 55%, #312E81 100%);
+  --gradient-accent-text: linear-gradient(135deg, #7C3AED 0%, #4338CA 52%, #0D9488 100%);
+  --gradient-progress: linear-gradient(90deg, #2DD4BF 0%, #38BDF8 48%, #8B5CF6 100%);
 
   /* Typography Scale */
   --font-size-xs: 0.75rem;
@@ -70,8 +86,8 @@
 
   /* Spacing & Layout Rhythm */
   --space-section-compact: clamp(2.5rem, 4vw, 3.5rem);
-  --space-section-default: clamp(3.5rem, 6vw, 5.5rem);
-  --space-section-spacious: clamp(4.5rem, 8vw, 7rem);
+  --space-section-default: clamp(3.75rem, 6.5vw, 5.75rem);
+  --space-section-spacious: clamp(4.75rem, 8.5vw, 7.25rem);
 
   --container-sm: 44rem;
   --container-md: 56rem;
@@ -81,81 +97,98 @@
   /* Radii */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  --radius-lg: 1.125rem;
   --radius-xl: 1.5rem;
   --radius-pill: 9999px;
 
   /* Elevation & Shadows */
-  --shadow-xs: 0 1px 2px rgba(23, 35, 59, 0.05);
-  --shadow-sm: 0 2px 10px -2px rgba(23, 35, 59, 0.06), 0 1px 3px rgba(23, 35, 59, 0.04);
-  --shadow-md: 0 12px 28px -8px rgba(23, 35, 59, 0.09), 0 4px 12px -4px rgba(23, 35, 59, 0.04);
-  --shadow-lg: 0 24px 48px -12px rgba(23, 35, 59, 0.14), 0 8px 18px -8px rgba(23, 35, 59, 0.06);
-  --shadow-accent: 0 8px 22px -6px rgba(118, 87, 232, 0.36);
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-sm: 0 2px 10px -2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 14px 30px -10px rgba(17, 24, 39, 0.09), 0 4px 12px -4px rgba(49, 46, 129, 0.05);
+  --shadow-lg: 0 26px 52px -14px rgba(17, 24, 39, 0.14), 0 10px 22px -10px rgba(49, 46, 129, 0.08);
+  --shadow-accent: 0 10px 26px -6px rgba(124, 58, 237, 0.38);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
   --duration-normal: 220ms;
-  --duration-slow: 340ms;
+  --duration-slow: 360ms;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
   /* Core Surfaces (Dark Mode) */
-  --color-bg-canvas: #101522;
-  --color-bg-elevated: #1B2638;
-  --color-bg-subtle: #151D2D;
-  --color-bg-muted: #222E44;
+  --color-bg-canvas: #0B1020;
+  --color-bg-elevated: #141C30;
+  --color-bg-elevated-2: #1B2740;
+  --color-bg-subtle: #11182C;
+  --color-bg-muted: #22304D;
 
   /* Typography Ink (Dark Mode) */
-  --color-text-primary: #F4F5FA;
-  --color-text-primary-hover: #E1E5F4;
-  --color-text-secondary: #A7B2C5;
-  --color-text-muted: #8C98AE;
-  --color-text-inverse: #101522;
+  --color-text-primary: #F8FAFC;
+  --color-text-primary-hover: #E2E8F0;
+  --color-text-secondary: #A5B4CC;
+  --color-text-muted: #90A1BC;
+  --color-text-inverse: #0B1020;
 
   /* Brand & Supporting Accents (Dark Mode) */
-  --color-accent-primary: #A18BFF;
-  --color-accent-primary-hover: #B29FFF;
-  --color-accent-primary-active: #8E74F7;
-  --color-accent-primary-soft: #242245;
-  --color-on-accent-primary: #101522;
-  --color-violet-ink: #C9BCFF;
+  --color-accent-primary: #7C3AED;
+  --color-accent-primary-vivid: #8B5CF6;
+  --color-accent-primary-hover: #8B5CF6;
+  --color-accent-primary-active: #6D28D9;
+  --color-accent-primary-soft: #1E1F42;
+  --color-on-accent-primary: #FFFFFF;
+  --color-violet-ink: #C4B5FD;
 
-  --color-accent-secondary: #FF927F;
-  --color-accent-secondary-hover: #FFA494;
-  --color-accent-secondary-soft: #33202A;
-  --color-coral-ink: #FFB8AB;
-  --color-on-coral: #101522;
+  --color-accent-indigo: #312E81;
+  --color-accent-indigo-soft: #1B2148;
 
-  --color-accent-mint: #83DDBB;
-  --color-accent-mint-hover: #9BE7CA;
-  --color-accent-mint-soft: #17302F;
-  --color-mint-ink: #9DEBD0;
-  --color-on-mint: #101522;
+  --color-accent-secondary: #FB7185;
+  --color-accent-secondary-hover: #FDA4AF;
+  --color-accent-secondary-soft: #2E1929;
+  --color-coral-ink: #FDA4AF;
+  --color-on-coral: #0B1020;
 
-  /* Code / Blueprint Surface */
-  --color-code-bg: #0B101B;
-  --color-code-text: #F4F5FA;
-  --color-code-muted: rgba(244, 245, 250, 0.68);
-  --color-code-pill: rgba(255, 255, 255, 0.1);
+  --color-accent-mint: #2DD4BF;
+  --color-accent-mint-hover: #5EEAD4;
+  --color-accent-mint-soft: #102B33;
+  --color-mint-ink: #5EEAD4;
+  --color-on-mint: #0B1020;
+
+  --color-accent-amber: #FBBF24;
+  --color-accent-amber-soft: #292218;
+  --color-amber-ink: #FCD34D;
+  --color-on-amber: #0B1020;
+
+  /* Code / Quality-Blueprint Surface */
+  --color-code-bg: #080C18;
+  --color-code-surface: #141C30;
+  --color-code-text: #F8FAFC;
+  --color-code-muted: rgba(248, 250, 252, 0.72);
+  --color-code-pill: rgba(165, 180, 204, 0.12);
 
   /* Borders & Hairlines */
-  --color-border-subtle: #273246;
-  --color-border-default: #303C50;
-  --color-border-strong: #42516B;
+  --color-border-subtle: #1E2942;
+  --color-border-default: #293756;
+  --color-border-strong: #3B4E78;
 
-  /* Focus, Selection & Backdrop */
-  --color-focus-ring: #A18BFF;
-  --color-selection-bg: rgba(161, 139, 255, 0.28);
-  --color-grid-dot: rgba(244, 245, 250, 0.08);
-  --color-backdrop: rgba(6, 9, 17, 0.78);
+  /* Focus, Selection, Grid & Backdrop */
+  --color-focus-ring: #A78BFA;
+  --color-selection-bg: rgba(139, 92, 246, 0.32);
+  --color-grid-dot: rgba(165, 180, 204, 0.12);
+  --color-grid-line: rgba(148, 163, 184, 0.06);
+  --color-backdrop: rgba(4, 7, 16, 0.8);
+
+  /* Signature Gradients */
+  --gradient-accent: linear-gradient(135deg, #7C3AED 0%, #4F46E5 55%, #312E81 100%);
+  --gradient-accent-text: linear-gradient(135deg, #C4B5FD 0%, #8B5CF6 48%, #2DD4BF 100%);
+  --gradient-progress: linear-gradient(90deg, #2DD4BF 0%, #38BDF8 45%, #A78BFA 100%);
 
   /* Elevation & Shadows (Dark Mode) */
-  --shadow-xs: 0 1px 2px rgba(3, 6, 14, 0.35);
-  --shadow-sm: 0 4px 14px -2px rgba(3, 6, 14, 0.42), 0 1px 3px rgba(3, 6, 14, 0.3);
-  --shadow-md: 0 14px 30px -8px rgba(2, 5, 12, 0.55), 0 4px 12px -4px rgba(2, 5, 12, 0.4);
-  --shadow-lg: 0 26px 52px -12px rgba(2, 5, 12, 0.72), 0 10px 20px -8px rgba(2, 5, 12, 0.5);
-  --shadow-accent: 0 10px 26px -6px rgba(161, 139, 255, 0.3);
+  --shadow-xs: 0 1px 2px rgba(2, 4, 10, 0.4);
+  --shadow-sm: 0 4px 16px -2px rgba(2, 4, 10, 0.5), 0 1px 3px rgba(2, 4, 10, 0.35);
+  --shadow-md: 0 16px 34px -8px rgba(2, 4, 10, 0.62), 0 4px 14px -4px rgba(2, 4, 10, 0.42);
+  --shadow-lg: 0 28px 56px -12px rgba(2, 4, 10, 0.78), 0 10px 24px -8px rgba(2, 4, 10, 0.55);
+  --shadow-accent: 0 10px 28px -6px rgba(139, 92, 246, 0.42);
 }

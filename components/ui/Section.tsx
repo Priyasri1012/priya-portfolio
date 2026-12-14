@@ -32,8 +32,8 @@ const SECTION_SPACING_CLASSES: Record<SectionSpacing, string> = {
 const SECTION_SURFACE_CLASSES: Record<SectionSurface, string> = {
   canvas: "bg-canvas text-navy",
   elevated: "bg-surface text-navy",
-  subtle: "bg-surface-subtle text-navy",
-  lavender: "bg-violet-soft/60 text-navy",
+  subtle: "bg-surface-subtle/85 text-navy",
+  lavender: "bg-violet-soft/65 text-navy",
   mint: "bg-mint-soft/70 text-navy",
 };
 

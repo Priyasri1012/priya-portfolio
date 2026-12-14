@@ -20,10 +20,10 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      <div className="mb-3 flex items-center gap-2.5">
+      <div className="mb-3.5 inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-surface px-3 py-1 shadow-xs">
         <span
           aria-hidden="true"
-          className="inline-block h-0.5 w-5 rounded-full bg-violet"
+          className="inline-block h-1.5 w-4 rounded-full bg-gradient-to-r from-mint to-violet-vivid"
         />
         <Text as="span" variant="eyebrow">
           {eyebrow}

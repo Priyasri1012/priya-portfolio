@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Download, ExternalLink, FileText, X } from "lucide-react";
 import { getButtonClasses } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 import { RESUME_ASSET } from "@/lib/data/resume";
 
 export interface ResumeModalProps {
@@ -12,7 +13,8 @@ export interface ResumeModalProps {
 
 /**
  * Accessible, responsive PDF Resume Preview modal supporting Escape closing,
- * focus restoration, body scroll locking, and direct PDF download.
+ * focus restoration, body scroll locking, direct PDF download, and iframe caching
+ * across reopen cycles so PDF parsing happens once per session.
  */
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -43,27 +45,36 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-backdrop p-2 backdrop-blur-sm sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="resume-viewer-title"
+      hidden={!isOpen}
+      role={isOpen ? "dialog" : undefined}
+      aria-modal={isOpen ? "true" : undefined}
+      aria-labelledby={isOpen ? "resume-viewer-title" : undefined}
+      aria-hidden={!isOpen || undefined}
+      className={cn(
+        "fixed inset-0 z-[70] flex items-center justify-center bg-backdrop p-2 sm:p-6",
+        !isOpen && "hidden",
+      )}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="animate-modal-in flex h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-panel border border-border-default bg-surface text-navy shadow-elevated sm:h-[88dvh]">
+      <div className="animate-modal-in relative flex h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-panel border border-border-default bg-surface text-navy shadow-elevated sm:h-[88dvh]">
+        {/* Top signature gradient hairline */}
+        <div
+          aria-hidden="true"
+          className="h-1 w-full shrink-0 [background-image:var(--gradient-progress)]"
+        />
+
         {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-surface px-4 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-surface-elevated/70 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-soft text-violet-ink">
-              <FileText className="size-5" aria-hidden="true" />
-            </div>
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-violet-vivid/30 bg-violet-soft text-violet-ink">
+              <FileText className="size-4" aria-hidden="true" />
+            </span>
 
             <div className="min-w-0">
               <h2
@@ -72,7 +83,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               >
                 {RESUME_ASSET.modalTitle}
               </h2>
-              <p className="truncate font-mono text-xs text-slate-muted">
+              <p className="truncate font-mono text-[11px] text-slate-muted sm:text-xs">
                 {RESUME_ASSET.downloadFilename}
               </p>
             </div>
@@ -113,7 +124,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close resume viewer"
-              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-default bg-canvas text-navy transition-colors duration-150 hover:border-violet/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-default bg-surface text-navy transition-[border-color,background-color,color] duration-150 hover:border-violet-vivid/45 hover:bg-violet-soft/60 hover:text-violet-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-vivid"
             >
               <X className="size-4" aria-hidden="true" />
             </button>

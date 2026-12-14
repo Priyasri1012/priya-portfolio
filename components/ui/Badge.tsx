@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type BadgeVariant = "neutral" | "lavender" | "coral" | "mint" | "navy";
+export type BadgeVariant = "neutral" | "lavender" | "coral" | "mint" | "amber" | "navy";
 export type BadgeSize = "sm" | "md";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -14,9 +14,10 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const BADGE_VARIANT_CLASSES: Record<BadgeVariant, string> = {
   neutral: "bg-surface-subtle text-navy border border-border-default",
-  lavender: "bg-violet-soft text-violet-ink border border-violet/25",
+  lavender: "bg-violet-soft text-violet-ink border border-violet-vivid/30",
   coral: "bg-coral-soft text-coral-ink border border-coral/35",
   mint: "bg-mint-soft text-mint-ink border border-mint/45",
+  amber: "bg-amber-soft text-amber-ink border border-amber/40",
   navy: "bg-navy text-canvas border border-navy",
 };
 
